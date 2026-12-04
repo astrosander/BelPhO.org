@@ -1019,6 +1019,15 @@
       .announce-section { padding-bottom: 0 !important; }
       .announce-card .featured-content { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 24px !important; }
       .announce-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--c-ink); }
+      .stage2-card .featured-content { display: flex; flex-direction: column; gap: 12px; padding: 18px 24px !important; }
+      .stage2-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .stage2-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .stage2-row .ui-btn { flex: 0 1 160px; }
+      .stage2-grade { min-width: 72px; font-weight: 700; color: var(--c-ink); }
+      .year-extra, .year-extra-sub { margin: 4px 0; font-size: 13px; }
+      .year-extra > summary, .year-extra-sub > summary { cursor: pointer; padding: 6px 10px; }
+      .year-extra-sub { margin-left: 10px; }
+      .year-extra-sub > div { display: flex; flex-direction: column; gap: 4px; }
       /* Team photo banner (same on every page).
          Faces in ipho_2026.jpg (1200x800) sit in the band y=117..262, so the banner
          uses an 18% vertical anchor. With min-height 17vw the visible slice is at least 204 image px tall, so the slice starts at or above y=107 and always contains the whole face band. */
@@ -1147,13 +1156,11 @@
                      <i class="fas fa-search"></i>
                      Банк задач
                   </a>
-                  <a href="news/ipho-2025/" class="btn btn-secondary">
-                     
-                     IPhO 2025 Париж
+                  <a href="/books/" class="btn btn-secondary">
+                     Книги
                   </a>
-                  <a href="#y2025" class="btn btn-secondary">
-                     
-                     Последние задания
+                  <a href="/alumni" class="btn btn-secondary">
+                     Выпускники
                   </a>
                </div>
             </div>
@@ -1165,566 +1172,32 @@
          <article class="featured-article announce-card">
             <div class="featured-content">
                <span class="ui-tag">Анонс</span>
-               <h2 class="announce-title">BelPhO 2026 пройдёт на весенних каникулах в Мозыре</h2>
+               <h2 class="announce-title">Заключительный этап Республиканской олимпиады по физике пройдёт на весенних каникулах в Мозыре</h2>
             </div>
          </article>
       </div>
    </section>
 
-  <!-- 2026 Final Materials Announcement -->
-   <section class="section" style="background: white; padding: 20px 0;">
-      <div class="container" style="padding:5px 0;">
-         <article class="featured-article" style="background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(47, 93, 147, 0.15), 0 4px 12px rgba(47, 93, 147, 0.1); margin-bottom: 16px; display: flex; flex-direction: column; border: 2px solid rgba(47, 93, 147, 0.1); position: relative;">
-            <div style="position: absolute; top: 0; right: 0; width: 200px; height: 200px; background: radial-gradient(circle, rgba(47, 93, 147, 0.08) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%); pointer-events: none;"></div>
-            <div class="featured-content" style="padding: 24px; padding-bottom: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1;">
-               <div class="featured-meta" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
-                  <div class="featured-date" style="color: var(--text-secondary); font-size: 14px; display: flex; align-items: center; gap: 6px; font-weight: 500;">
-                     
-                     25 марта 2026
-                  </div>
+   <!-- 2026/27 II этап (районный) -->
+   <section class="section announce-section">
+      <div class="container">
+         <article class="featured-article stage2-card">
+            <div class="featured-content">
+               <div class="stage2-head">
+                  <span class="ui-tag">II этап</span>
+                  <h2 class="announce-title">Районный этап Республиканской олимпиады по физике 2026/2027</h2>
                </div>
-               <div style="display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; flex: 1; margin: 8px 0; position: relative;">
-                  <div style="display: flex; flex-direction: column; grid-column: 1; grid-row: 1;">
-                     <div class="ui-tag" style="align-self: flex-start; margin-bottom: 10px;">
-                        
-                        Официальные материалы
-                     </div>
-                     <h2 class="featured-title" style="font-size: 28px; font-weight: 900; color: #0f172a; margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.7px; text-wrap: balance;">
-                        Материалы теоретического тура финала Республиканской олимпиады по физике 2026
-                     </h2>
-                     <p class="featured-excerpt" style="font-size: 16px; color: #1f3f66; margin-bottom: 16px; line-height: 1.65; font-weight: 500; max-width: 840px;">
-                        Официальная публикация материалов заключительного этапа (г. Брест) для 9-11 классов: теория, эксперимент и дополнительные материалы. Выберите класс и откройте задания и решения.
-                     </p>
-                     <div style="display: flex; flex-direction: column; gap: 16px; order: 2;">
-                        <div style="width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px; color: #0f172a; margin-top: 8px;">
-                           
-                           Теоретический тур
-                        </div>
-
-                        <div id="final-grade-9" class="final-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Теория/9 класс/Презентация ТТ9.ppt" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Презентация</a>
-                           <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс условия Вариант 2.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">Условия</a>
-                           <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс решения Вариант 2.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 2)</a>
-                           <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс решения Вариант 2_1.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 2_1)</a>
-                        </div>
-                        <div id="final-grade-10" class="final-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Теория/10 класс/Презентация ТТ10.ppt" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Презентация</a>
-                           <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс условия Вариант 2.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">Условия</a>
-                           <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс решения Вариант 2.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 2)</a>
-                           <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс решения Вариант 2_1.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 2_1)</a>
-                        </div>
-                        <div id="final-grade-11" class="final-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Теория/11 класс/Презентация ТТ11.ppt" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Презентация</a>
-                           <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс условия Вариант 1.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">Условия</a>
-                           <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс решения Вариант 1.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 1)</a>
-                           <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс решения Вариант 1_1.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">Решения (вариант 1_1)</a>
-                        </div>
-                     </div>
-                     <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 0px; order: 1;">
-                        <div style="display: flex; gap: 8px; border-bottom: 2px solid var(--border-color); padding-bottom: 0; margin-bottom: 4px;" role="tablist" aria-label="Класс">
-                           <button onclick="showFinalGrade(9)" class="final-grade-tab" data-final-grade="9" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">9 класс</button>
-                           <button onclick="showFinalGrade(10)" class="final-grade-tab" data-final-grade="10" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">10 класс</button>
-                           <button onclick="showFinalGrade(11)" class="final-grade-tab" data-final-grade="11" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">11 класс</button>
-                        </div>
-                        <div style="width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px; color: #0f172a;">
-                           
-                           Экспериментальный тур
-                        </div>
-                        <div id="final-exp-grade-9" class="final-exp-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Эксперимент/9 класс/РФО2026 ЭкспТур 9 класс условия.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Условия
-                           </a>
-                           <a href="problems/final/2026/Эксперимент/9 класс/РФО2026 ЭкспТур 9 класс решение.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решение
-                           </a>
-                        </div>
-                        <div id="final-exp-grade-10" class="final-exp-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Эксперимент/10 класс/РФО2026 ЭкспТур 10 класс условия.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Условия
-                           </a>
-                           <a href="problems/final/2026/Эксперимент/10 класс/РФО2026 ЭкспТур 10 класс решение.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решение
-                           </a>
-                        </div>
-                        <div id="final-exp-grade-11" class="final-exp-grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <a href="problems/final/2026/Эксперимент/11 класс/РФО2026 ЭкспТур 11 класс условия.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Условия
-                           </a>
-                           <a href="problems/final/2026/Эксперимент/11 класс/РФО2026 ЭкспТур 11 класс решения.pdf" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/final/2026/Эксперимент/Схемы оценивания ЭТ 11-2.doc" target="_blank" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Схемы оценивания
-                           </a>
-                        </div>
-
-                        </div>
-
-                        <div style="order: 3; display: flex; flex-direction: column; gap: 10px;">
-                           <div style="width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px; color: #0f172a; margin-top: 6px;">
-                              
-                              Дополнительные материалы
-                           </div>
-                           <a href="problems/final/2026/Дополнительные материалы/Классики науки.pdf" target="_blank" class="year-link">
-                           Классики науки.pdf
-                           </a>
-
-                        <details class="final-extra-group" data-extra-grade="9" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">9-1 бинокулярное зрение</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 1.jpg" target="_blank" class="year-link">камера обскура 1.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 2.png" target="_blank" class="year-link">камера обскура 2.png</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 3.jpg" target="_blank" class="year-link">камера обскура 3.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 4.jpg" target="_blank" class="year-link">камера обскура 4.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Луна 1.jpg" target="_blank" class="year-link">Луна 1.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Луна 3.jpg" target="_blank" class="year-link">Луна 3.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Рисунки мои.png" target="_blank" class="year-link">Рисунки мои.png</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/стереотруба.jpg" target="_blank" class="year-link">стереотруба.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 1 .jpg" target="_blank" class="year-link">фотоаппарат 1 .jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 2.jpg" target="_blank" class="year-link">фотоаппарат 2.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 3.jpg" target="_blank" class="year-link">фотоаппарат 3.jpg</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="9" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">9-2 охлаждение реактора</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/ВВЭР1200.pdf" target="_blank" class="year-link">ВВЭР1200.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/монтаж реактора.jpg" target="_blank" class="year-link">монтаж реактора.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/схема АЭС.jpg" target="_blank" class="year-link">схема АЭС.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/фото реактора.jpg" target="_blank" class="year-link">фото реактора.jpg</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="9" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">9-3 автомобиль</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/расчеты авто.xls" target="_blank" class="year-link">расчеты авто.xls</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/Кравец Теория автомобиля.pdf" target="_blank" class="year-link">Кравец Теория автомобиля.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/смирнов Теория движения.pdf" target="_blank" class="year-link">смирнов Теория движения.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/Характеристики Белджи.docx" target="_blank" class="year-link">Характеристики Белджи.docx</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Рисунки авто/БелДжи50.png" target="_blank" class="year-link">БелДжи50.png</a>
-                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Рисунки авто/белджи80.png" target="_blank" class="year-link">белджи80.png</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="10" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">10-1 электрический коллаж</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Сила Лоренца 3В.pdf" target="_blank" class="year-link">Сила Лоренца 3В.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Электрические весы.pdf" target="_blank" class="year-link">Электрические весы.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с диэлектриком/плоский кондер.pdf" target="_blank" class="year-link">плоский кондер.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с переменным расстоянием/Плоский конденсатор.pdf" target="_blank" class="year-link">Плоский конденсатор.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с переменным расстоянием/Расчеты.xls" target="_blank" class="year-link">Расчеты.xls</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Телега в магнитном поле/магнитики 3В.pdf" target="_blank" class="year-link">магнитики 3В.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Телега в магнитном поле/Магнитное поле телега 3В.pdf" target="_blank" class="year-link">Магнитное поле телега 3В.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/ЭМИ/закон ЭМИ 3В.pdf" target="_blank" class="year-link">закон ЭМИ 3В.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/ЭМИ/Закон ЭМи много.pdf" target="_blank" class="year-link">Закон ЭМи много.pdf</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="10" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">10-2 Земля - Луна</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Астрономические данные.xls" target="_blank" class="year-link">Астрономические данные.xls</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/11-1.png" target="_blank" class="year-link">11-1.png</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/1688090229_kartin-papik-pro-p-kartinki-solntse-luna-i-zemlya-6.jpg" target="_blank" class="year-link">...-6.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/1688090229_kartin-papik-pro-p-kartinki-solntse-luna-i-zemlya-8.jpg" target="_blank" class="year-link">...-8.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/320-fakty-o-lune-i-solntse-3.jpg" target="_blank" class="year-link">320-fakty-o-lune-i-solntse-3.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/attraktsiony.jpg" target="_blank" class="year-link">attraktsiony.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/istockphoto-535938019-612x612.jpg" target="_blank" class="year-link">istockphoto-535938019-612x612.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/moon-earth01.jpg" target="_blank" class="year-link">moon-earth01.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/vals_003-min.jpg" target="_blank" class="year-link">vals_003-min.jpg</a>
-                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/солнце-луна-и-земля-ось-вращения-периодов-сезонов-астрономии-185008484.jpg" target="_blank" class="year-link">солнце-луна-и-земля-ось-вращения...185008484.jpg</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="11" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">11-1 опыт Каведиша</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/1003337_EN.pdf" target="_blank" class="year-link">1003337_EN.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/UE1010300_RU.pdf" target="_blank" class="year-link">UE1010300_RU.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/с данными.pdf" target="_blank" class="year-link">с данными.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/Данные и расчеты Каве.xls" target="_blank" class="year-link">Данные и расчеты Каве.xls</a>
-                           </div>
-                        </details>
-
-                        <details class="final-extra-group" data-extra-grade="11" style="background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px; padding: 10px 12px;">
-                           <summary style="cursor: pointer; font-weight: 900; color: #0f172a; font-size: 14px;">11-2 Камера Вильсона</summary>
-                           <div style="display:flex; flex-direction:column; gap: 6px; margin-top: 10px;">
-                              <a href="problems/final/2026/Дополнительные материалы/11-2 Камера Вильсона/УФН камера Вильсона.pdf" target="_blank" class="year-link">УФН камера Вильсона.pdf</a>
-                              <a href="problems/final/2026/Дополнительные материалы/11-2 Камера Вильсона/Физика облаков.pdf" target="_blank" class="year-link">Физика облаков.pdf</a>
-                           </div>
-                        </details>
-                        <p style="font-size: 12px; color: #475569; margin-top: 10px; margin-bottom: 2px; line-height: 1.45; letter-spacing: 0.2px;">
-                           Контакт по вопросам работы сайта: <a href="https://t.me/belso_org" target="_blank" rel="noopener noreferrer" style="color: #1f3f66; font-weight: 700; text-decoration: none;">@belso_org</a>
-                        </p>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <script>
-               function showFinalGrade(grade) {
-                  if (typeof showFinalExpGrade === 'function') showFinalExpGrade(grade);
-                  document.querySelectorAll('.final-grade-content').forEach(content => {
-                     content.style.display = 'none';
-                  });
-                  const selectedContent = document.getElementById('final-grade-' + grade);
-                  selectedContent.style.display = 'flex';
-                  updateFinalExtraMaterials(grade);
-
-                  document.querySelectorAll('.final-grade-tab').forEach(tab => {
-                     if (parseInt(tab.dataset.finalGrade) === grade) {
-                        tab.style.color = 'var(--primary-color)';
-                        tab.style.borderBottomColor = 'var(--primary-color)';
-                        tab.style.background = 'linear-gradient(135deg, rgba(47, 93, 147, 0.12), rgba(47, 93, 147, 0.05))';
-                        tab.style.opacity = '1';
-                        tab.style.fontWeight = '700';
-                     } else {
-                        tab.style.color = 'var(--text-secondary)';
-                        tab.style.borderBottomColor = 'transparent';
-                        tab.style.background = 'var(--bg-color)';
-                        tab.style.opacity = '0.7';
-                        tab.style.fontWeight = '600';
-                     }
-                  });
-
-                  localStorage.setItem('selectedFinalGrade2026', grade);
-               }
-
-               function updateFinalExtraMaterials(grade) {
-                  document.querySelectorAll('.final-extra-group').forEach(group => {
-                     if (parseInt(group.dataset.extraGrade) === grade) {
-                        group.style.display = 'block';
-                     } else {
-                        group.style.display = 'none';
-                     }
-                  });
-               }
-
-               document.addEventListener('DOMContentLoaded', function() {
-                  const savedFinalGrade = parseInt(localStorage.getItem('selectedFinalGrade2026') || '9');
-                  if (savedFinalGrade === 9 || savedFinalGrade === 10 || savedFinalGrade === 11) {
-                     showFinalGrade(savedFinalGrade);
-                  } else {
-                     showFinalGrade(9);
-                  }
-               });
-               
-               function showFinalExpGrade(grade) {
-                  document.querySelectorAll('.final-exp-grade-content').forEach(content => {
-                     content.style.display = 'none';
-                  });
-                  const selectedContent = document.getElementById('final-exp-grade-' + grade);
-                  if (selectedContent) {
-                     selectedContent.style.display = 'flex';
-                  }
-
-                  document.querySelectorAll('.final-exp-grade-tab').forEach(tab => {
-                     if (parseInt(tab.dataset.finalExpGrade) === grade) {
-                        tab.style.color = 'var(--primary-color)';
-                        tab.style.borderBottomColor = 'var(--primary-color)';
-                        tab.style.background = 'linear-gradient(135deg, rgba(47, 93, 147, 0.1), rgba(47, 93, 147, 0.05))';
-                        tab.style.opacity = '1';
-                        tab.style.fontWeight = '700';
-                     } else {
-                        tab.style.color = 'var(--text-secondary)';
-                        tab.style.borderBottomColor = 'transparent';
-                        tab.style.background = 'var(--bg-color)';
-                        tab.style.opacity = '0.7';
-                        tab.style.fontWeight = '600';
-                     }
-                  });
-
-                  localStorage.setItem('selectedFinalExpGrade2026', grade);
-               }
-
-            </script>
-            <style>
-               @media (max-width: 768px) {
-                  #final-materials-logo {
-                     display: none !important;
-                  }
-               }
-            </style>
-         </article>
-      </div>
-   </section>
-
-   <!-- 2026 Theoretical Round Announcement -->
-   <section class="section" style="background: white; padding: 20px 0;">
-      <div class="container" style="padding:5px 0;">
-         <article class="featured-article" style="background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(47, 93, 147, 0.15), 0 4px 12px rgba(47, 93, 147, 0.1); margin-bottom: 16px; display: flex; flex-direction: column; border: 2px solid rgba(47, 93, 147, 0.1); position: relative;">
-            <div style="position: absolute; top: 0; right: 0; width: 200px; height: 200px; background: radial-gradient(circle, rgba(47, 93, 147, 0.08) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%); pointer-events: none;"></div>
-            <div style="position: absolute; bottom: 0; left: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(47, 93, 147, 0.08) 0%, transparent 70%); border-radius: 50%; transform: translate(-30%, 30%); pointer-events: none;"></div>
-            <div class="featured-content" style="padding: 24px; padding-bottom: 20px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1;">
-               <div class="featured-meta" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
-                  <div class="featured-date" style="color: var(--text-secondary); font-size: 14px; display: flex; align-items: center; gap: 6px; font-weight: 500;">
-                     
-                     14 января 2026
-                  </div>
-                  <div class="featured-tags" style="display: flex; gap: 8px; flex-wrap: wrap;">
-                     <span class="tag ui-tag" style="padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; animation: pulse 2s ease-in-out infinite;">
-                      Новое
-                     </span>
-                     <span class="tag ui-tag" style="padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;">
-                        III этап
-                     </span>
-                     <span class="tag ui-tag" style="padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;">
-                        2026
-                     </span>
-                  </div>
-               </div>
-               
-               <div style="display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; flex: 1; margin: 8px 0;">
-                  <div>
-                     <h2 class="featured-title" style="font-size: 22px; font-weight: 800; background: #2f5d93; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; line-height: 1.3; letter-spacing: -0.5px;">
-                        Задания III этапа Республиканской олимпиады по физике 2026
-                     </h2>
-                     <p class="featured-excerpt" style="font-size: 16px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; font-weight: 500;">
-                        Опубликованы официальные задания и решения теоретического и экспериментального туров III этапа Республиканской олимпиады по физике 2026 года. Материалы доступны для всех классов.
-                     </p>
-                     <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; font-style: italic; opacity: 0.8; border-left: 2px solid rgba(47, 93, 147, 0.3); padding-left: 12px;">
-                        «Первый принцип в том, чтобы не обманывать себя, а себя обмануть легче всего.»<br>
-                        <span style="font-size: 12px; opacity: 0.7;">Ричард Фейнман</span>
-                     </p>
-                     <div style="display: flex; flex-direction: column; gap: 16px;">
-                        <!-- Grade Selector Tabs -->
-                        <div style="display: flex; gap: 8px; border-bottom: 2px solid var(--border-color); padding-bottom: 0;">
-                           <button onclick="showGrade(9)" class="grade-tab" data-grade="9" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">
-                              9 класс
-                           </button>
-                           <button onclick="showGrade(10)" class="grade-tab" data-grade="10" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">
-                              10 класс
-                           </button>
-                           <button onclick="showGrade(11)" class="grade-tab" data-grade="11" style="flex: 1; padding: 12px 16px; border: none; background: var(--bg-color); border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s ease; border-bottom: 4px solid transparent; opacity: 0.7;">
-                              11 класс
-                           </button>
-                        </div>
-                        
-                        <!-- Grade 9 Content -->
-                        <div id="grade-9" class="grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <div style="width: 100%; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Теоретический тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ТТ  9  Усл 1.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО 2026 ТТ  9 Реш 1.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/Разбалловка   (ТТ9-МГО-2026).docx.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка
-                           </a>
-                           <div style="width: 100%; margin-top: 12px; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Экспериментальный тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ЭТ9_условия_для учащихся.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО_2026_ЭТ9_условия_и_решения_для_жюри.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/9_1 Охлажд порциями_сх оц.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 1
-                           </a>
-                           <a href="problems/third/2026/9_2 Прозрачный цилиндр_сх оц.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 2
-                           </a>
-                        </div>
-                        
-                        <!-- Grade 10 Content -->
-                        <div id="grade-10" class="grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <div style="width: 100%; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Теоретический тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ТТ 10 Усл 2.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО 2026 ТТ 10 Реш 2.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/Разбалловка (ТТ10-МГО-2026).docx.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка
-                           </a>
-                           <div style="width: 100%; margin-top: 12px; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Экспериментальный тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ЭТ10_условия_для учащихся.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО_2026_ЭТ10_условия_и_решения_для_жюри.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/10_1 Конич маятник_сх оц.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 1
-                           </a>
-                           <a href="problems/third/2026/10_2 Утечка воздуха_сх оц.docx.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 2
-                           </a>
-                        </div>
-                        
-                        <!-- Grade 11 Content -->
-                        <div id="grade-11" class="grade-content" style="display: none; gap: 10px; flex-wrap: wrap;">
-                           <div style="width: 100%; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Теоретический тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ТТ 11 Усл 1.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО 2026 ТТ 11 Реш 1.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/Разбалловка (ТТ11-МГО-2026).docx.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка
-                           </a>
-                           <div style="width: 100%; margin-top: 12px; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); font-size: 14px;">Экспериментальный тур:</div>
-                           <a href="problems/third/2026/МГО 2026 ЭТ11_условия_для учащихся.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--solid">
-                              
-                              Задания
-                           </a>
-                           <a href="problems/third/2026/МГО_2026_ЭТ11_условия_и_решения_для_жюри.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Решения
-                           </a>
-                           <a href="problems/third/2026/11_1 ЭДС гальванич эл-та_сх оц.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 1
-                           </a>
-                           <a href="problems/third/2026/11_2 Крутильные колебан_сх оц.pdf" target="_blank" style="flex: 1; min-width: 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.2s ease; font-size: 14px;" class="ui-btn ui-btn--outline">
-                              
-                              Разбалловка 2
-                           </a>
-                        </div>
-                     </div>
-                     <style>
-                        .grade-tab:hover {
-                           background: rgba(47, 93, 147, 0.08) !important;
-                           color: var(--primary-color) !important;
-                           opacity: 1 !important;
-                        }
-                        .grade-content {
-                           display: flex;
-                           animation: fadeIn 0.3s ease;
-                        }
-                        @keyframes fadeIn {
-                           from { opacity: 0; transform: translateY(5px); }
-                           to { opacity: 1; transform: translateY(0); }
-                        }
-                     </style>
-                     <script>
-                        function showGrade(grade) {
-                           // Hide all grade contents
-                           document.querySelectorAll('.grade-content').forEach(content => {
-                              content.style.display = 'none';
-                           });
-                           
-                           // Show selected grade content with animation
-                           const selectedContent = document.getElementById('grade-' + grade);
-                           selectedContent.style.display = 'flex';
-                           selectedContent.style.opacity = '0';
-                           setTimeout(() => {
-                              selectedContent.style.opacity = '1';
-                           }, 10);
-                           
-                           // Update tab styles
-                           document.querySelectorAll('.grade-tab').forEach(tab => {
-                              if (parseInt(tab.dataset.grade) === grade) {
-                                 // Active tab
-                                 tab.style.color = 'var(--primary-color)';
-                                 tab.style.borderBottomColor = 'var(--primary-color)';
-                                 tab.style.background = 'linear-gradient(135deg, rgba(47, 93, 147, 0.1), rgba(47, 93, 147, 0.05))';
-                                 tab.style.fontWeight = '700';
-                                 tab.style.fontSize = '15px';
-                                 tab.style.opacity = '1';
-                                 tab.style.boxShadow = '0 -2px 8px rgba(47, 93, 147, 0.2)';
-                              } else {
-                                 // Inactive tab
-                                 tab.style.color = 'var(--text-secondary)';
-                                 tab.style.borderBottomColor = 'transparent';
-                                 tab.style.background = 'var(--bg-color)';
-                                 tab.style.fontWeight = '600';
-                                 tab.style.fontSize = '14px';
-                                 tab.style.opacity = '0.7';
-                                 tab.style.boxShadow = 'none';
-                              }
-                           });
-                           
-                           // Save selected grade to localStorage
-                           localStorage.setItem('selectedGrade2026', grade);
-                        }
-                        
-                        // Restore selected grade on page load
-                        document.addEventListener('DOMContentLoaded', function() {
-                           const savedGrade = localStorage.getItem('selectedGrade2026');
-                           if (savedGrade) {
-                              const grade = parseInt(savedGrade);
-                              if (grade === 9 || grade === 10 || grade === 11) {
-                                 showGrade(grade);
-                              } else {
-                                 // Default to grade 9 if saved value is invalid
-                                 showGrade(9);
-                              }
-                           } else {
-                              // Default to grade 9 if no saved value
-                              showGrade(9);
-                           }
-                        });
-                     </script>
-                  </div>
+               <div class="stage2-row">
+                  <span class="stage2-grade">10 класс</span>
+                  <a href="problems/second/2026/2026_second_10_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                  <a href="problems/second/2026/2026_second_10_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                  <a href="problems/second/2026/2026_second_10_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
                </div>
             </div>
          </article>
       </div>
-      <style>
-         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-         }
-         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-         }
-         @keyframes gentlePulse {
-            0%, 100% {
-               transform: translate(0, 0) scale(1);
-               opacity: 0.6;
-            }
-            25% {
-               transform: translate(5px, -8px) scale(1.05);
-               opacity: 0.8;
-            }
-            50% {
-               transform: translate(-5px, -12px) scale(1.1);
-               opacity: 0.7;
-            }
-            75% {
-               transform: translate(3px, -6px) scale(1.03);
-               opacity: 0.75;
-            }
-         }
-         @media (max-width: 768px) {
-            .logo-background-circle {
-               animation: none !important;
-            }
-         }
-      </style>
    </section>
+
 
    <!-- Combined Announcements Section -->
    <section class="section" style="background: #ffffff;padding: 10px 0;">
@@ -2222,6 +1695,226 @@
          </style>
          
          <div class="modern-years-grid">
+            <!-- 2026 - Брест -->
+            <div class="modern-year-card">
+               <div class="year-header" id="y2026">
+                  <div class="year-number">2026</div>
+                  <div class="year-city">Брест</div>
+               </div>
+               
+               <div class="year-links">
+                  <div class="year-section-title">Заключительный этап</div>
+                  <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс условия Вариант 2.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 9 класс
+                  </a>
+                  <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс решения Вариант 2.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 9 класс (вариант 2)
+                  </a>
+                  <a href="problems/final/2026/Теория/9 класс/РФО2026 Теория 9 класс решения Вариант 2_1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 9 класс (вариант 2_1)
+                  </a>
+                  <a href="problems/final/2026/Теория/9 класс/Презентация ТТ9.ppt" class="year-link" target="_blank">
+                     Презентация Теоретического Тура 9 класс
+                  </a>
+                  <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс условия Вариант 2.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 10 класс
+                  </a>
+                  <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс решения Вариант 2.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 10 класс (вариант 2)
+                  </a>
+                  <a href="problems/final/2026/Теория/10 класс/РФО2026 Теория 10 класс решения Вариант 2_1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 10 класс (вариант 2_1)
+                  </a>
+                  <a href="problems/final/2026/Теория/10 класс/Презентация ТТ10.ppt" class="year-link" target="_blank">
+                     Презентация Теоретического Тура 10 класс
+                  </a>
+                  <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс условия Вариант 1.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 11 класс
+                  </a>
+                  <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс решения Вариант 1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 11 класс (вариант 1)
+                  </a>
+                  <a href="problems/final/2026/Теория/11 класс/РФО2026 Теория 11 класс решения Вариант 1_1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 11 класс (вариант 1_1)
+                  </a>
+                  <a href="problems/final/2026/Теория/11 класс/Презентация ТТ11.ppt" class="year-link" target="_blank">
+                     Презентация Теоретического Тура 11 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/9 класс/РФО2026 ЭкспТур 9 класс условия.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/9 класс/РФО2026 ЭкспТур 9 класс решение.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/10 класс/РФО2026 ЭкспТур 10 класс условия.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/10 класс/РФО2026 ЭкспТур 10 класс решение.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/11 класс/РФО2026 ЭкспТур 11 класс условия.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 11 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/11 класс/РФО2026 ЭкспТур 11 класс решения.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 11 класс
+                  </a>
+                  <a href="problems/final/2026/Эксперимент/Схемы оценивания ЭТ 11-2.doc" class="year-link" target="_blank">
+                     Схемы оценивания ЭТ 11-2
+                  </a>
+                  <details class="year-extra">
+                     <summary>Дополнительные материалы</summary>
+                     <a href="problems/final/2026/Дополнительные материалы/Классики науки.pdf" class="year-link" target="_blank">
+                     Классики науки
+                  </a>
+                     <details class="year-extra-sub">
+                           <summary>9-1 бинокулярное зрение</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 1.jpg" target="_blank" class="year-link">камера обскура 1.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 2.png" target="_blank" class="year-link">камера обскура 2.png</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 3.jpg" target="_blank" class="year-link">камера обскура 3.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/камера обскура 4.jpg" target="_blank" class="year-link">камера обскура 4.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Луна 1.jpg" target="_blank" class="year-link">Луна 1.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Луна 3.jpg" target="_blank" class="year-link">Луна 3.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/Рисунки мои.png" target="_blank" class="year-link">Рисунки мои.png</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/стереотруба.jpg" target="_blank" class="year-link">стереотруба.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 1 .jpg" target="_blank" class="year-link">фотоаппарат 1 .jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 2.jpg" target="_blank" class="year-link">фотоаппарат 2.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-1 бинокулярное зрение/Рисунки/фотоаппарат 3.jpg" target="_blank" class="year-link">фотоаппарат 3.jpg</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>9-2 охлаждение реактора</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/ВВЭР1200.pdf" target="_blank" class="year-link">ВВЭР1200.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/монтаж реактора.jpg" target="_blank" class="year-link">монтаж реактора.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/схема АЭС.jpg" target="_blank" class="year-link">схема АЭС.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-2 охлаждение реактора/Рисунки реактор/фото реактора.jpg" target="_blank" class="year-link">фото реактора.jpg</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>9-3 автомобиль</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/расчеты авто.xls" target="_blank" class="year-link">расчеты авто.xls</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/Кравец Теория автомобиля.pdf" target="_blank" class="year-link">Кравец Теория автомобиля.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/смирнов Теория движения.pdf" target="_blank" class="year-link">смирнов Теория движения.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Литература/Характеристики Белджи.docx" target="_blank" class="year-link">Характеристики Белджи.docx</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Рисунки авто/БелДжи50.png" target="_blank" class="year-link">БелДжи50.png</a>
+                              <a href="problems/final/2026/Дополнительные материалы/9-3 автомобиль/Рисунки авто/белджи80.png" target="_blank" class="year-link">белджи80.png</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>10-1 электрический коллаж</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Сила Лоренца 3В.pdf" target="_blank" class="year-link">Сила Лоренца 3В.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Электрические весы.pdf" target="_blank" class="year-link">Электрические весы.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с диэлектриком/плоский кондер.pdf" target="_blank" class="year-link">плоский кондер.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с переменным расстоянием/Плоский конденсатор.pdf" target="_blank" class="year-link">Плоский конденсатор.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Конденсатор с переменным расстоянием/Расчеты.xls" target="_blank" class="year-link">Расчеты.xls</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Телега в магнитном поле/магнитики 3В.pdf" target="_blank" class="year-link">магнитики 3В.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/Телега в магнитном поле/Магнитное поле телега 3В.pdf" target="_blank" class="year-link">Магнитное поле телега 3В.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/ЭМИ/закон ЭМИ 3В.pdf" target="_blank" class="year-link">закон ЭМИ 3В.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-1 Электрический коллаж/ЭМИ/Закон ЭМи много.pdf" target="_blank" class="year-link">Закон ЭМи много.pdf</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>10-2 Земля - Луна</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Астрономические данные.xls" target="_blank" class="year-link">Астрономические данные.xls</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/11-1.png" target="_blank" class="year-link">11-1.png</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/1688090229_kartin-papik-pro-p-kartinki-solntse-luna-i-zemlya-6.jpg" target="_blank" class="year-link">...-6.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/1688090229_kartin-papik-pro-p-kartinki-solntse-luna-i-zemlya-8.jpg" target="_blank" class="year-link">...-8.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/320-fakty-o-lune-i-solntse-3.jpg" target="_blank" class="year-link">320-fakty-o-lune-i-solntse-3.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/attraktsiony.jpg" target="_blank" class="year-link">attraktsiony.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/istockphoto-535938019-612x612.jpg" target="_blank" class="year-link">istockphoto-535938019-612x612.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/moon-earth01.jpg" target="_blank" class="year-link">moon-earth01.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/vals_003-min.jpg" target="_blank" class="year-link">vals_003-min.jpg</a>
+                              <a href="problems/final/2026/Дополнительные материалы/10-2 Земля - Луна/Гравитация рисунки/солнце-луна-и-земля-ось-вращения-периодов-сезонов-астрономии-185008484.jpg" target="_blank" class="year-link">солнце-луна-и-земля-ось-вращения...185008484.jpg</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>11-1 опыт Каведиша</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/1003337_EN.pdf" target="_blank" class="year-link">1003337_EN.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/UE1010300_RU.pdf" target="_blank" class="year-link">UE1010300_RU.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/с данными.pdf" target="_blank" class="year-link">с данными.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/11-1 опыт Каведиша/Данные и расчеты Каве.xls" target="_blank" class="year-link">Данные и расчеты Каве.xls</a>
+                           </div>
+                        </details>
+                     <details class="year-extra-sub">
+                           <summary>11-2 Камера Вильсона</summary>
+                           <div>
+                              <a href="problems/final/2026/Дополнительные материалы/11-2 Камера Вильсона/УФН камера Вильсона.pdf" target="_blank" class="year-link">УФН камера Вильсона.pdf</a>
+                              <a href="problems/final/2026/Дополнительные материалы/11-2 Камера Вильсона/Физика облаков.pdf" target="_blank" class="year-link">Физика облаков.pdf</a>
+                           </div>
+                        </details>
+                  </details>
+                  <div class="year-section-title" style="margin-top: 10px;">III этап</div>
+                  <a href="problems/third/2026/МГО 2026 ТТ  9  Усл 1.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ТТ  9 Реш 1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/Разбалловка   (ТТ9-МГО-2026).docx.pdf" class="year-link" target="_blank">
+                     Разбалловка Теоретического Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ЭТ9_условия_для учащихся.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/МГО_2026_ЭТ9_условия_и_решения_для_жюри.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/9_1 Охлажд порциями_сх оц.pdf" class="year-link" target="_blank">
+                     Разбалловка 1 Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/9_2 Прозрачный цилиндр_сх оц.pdf" class="year-link" target="_blank">
+                     Разбалловка 2 Экспериментального Тура 9 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ТТ 10 Усл 2.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ТТ 10 Реш 2.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/Разбалловка (ТТ10-МГО-2026).docx.pdf" class="year-link" target="_blank">
+                     Разбалловка Теоретического Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ЭТ10_условия_для учащихся.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/МГО_2026_ЭТ10_условия_и_решения_для_жюри.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/10_1 Конич маятник_сх оц.pdf" class="year-link" target="_blank">
+                     Разбалловка 1 Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/10_2 Утечка воздуха_сх оц.docx.pdf" class="year-link" target="_blank">
+                     Разбалловка 2 Экспериментального Тура 10 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ТТ 11 Усл 1.pdf" class="year-link" target="_blank">
+                     Условия Теоретического Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ТТ 11 Реш 1.pdf" class="year-link" target="_blank">
+                     Решения Теоретического Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/Разбалловка (ТТ11-МГО-2026).docx.pdf" class="year-link" target="_blank">
+                     Разбалловка Теоретического Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/МГО 2026 ЭТ11_условия_для учащихся.pdf" class="year-link" target="_blank">
+                     Условия Экспериментального Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/МГО_2026_ЭТ11_условия_и_решения_для_жюри.pdf" class="year-link" target="_blank">
+                     Решения Экспериментального Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/11_1 ЭДС гальванич эл-та_сх оц.pdf" class="year-link" target="_blank">
+                     Разбалловка 1 Экспериментального Тура 11 класс
+                  </a>
+                  <a href="problems/third/2026/11_2 Крутильные колебан_сх оц.pdf" class="year-link" target="_blank">
+                     Разбалловка 2 Экспериментального Тура 11 класс
+                  </a>
+               </div>
+            </div>
+            
             <!-- 2025 - Могилёв -->
             <div class="modern-year-card">
                <div class="year-header" id="y2025">

@@ -64,7 +64,8 @@ a, button, summary, .btn, .ui-btn, .ui-tag, .tag, .nav-links a,
 
 /* One header and one footer on every page. Scoped selectors (.site-header ...) outrank
    the per-page rules, so the bar renders identically everywhere. */
-.site-header { background: var(--c-surface); border-bottom: 1px solid var(--c-line); box-shadow: none; position: relative; z-index: 50; }
+.site-header { background: var(--c-surface); border-bottom: 1px solid var(--c-line); box-shadow: none; position: sticky; top: 0; z-index: 1000; }
+html { scroll-padding-top: 84px; }
 .site-header .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 .site-header .header-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding: 0; }
 .site-header .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font); font-size: 24px; font-weight: 700; color: var(--c-brand); text-decoration: none; flex-shrink: 0; }
