@@ -1029,6 +1029,9 @@
       .year-multi-label { color: var(--text-primary); font-weight: 600; }
       .year-multi a { color: var(--primary-color); text-decoration: none; white-space: nowrap; }
       .year-multi a:hover { text-decoration: underline; }
+      /* Masonry: each year card keeps its own height; the card below moves up into the gap.
+         Only applied once the script below has run, so without JS the grid stays a plain grid. */
+      .modern-years-grid.masonry { grid-auto-rows: 2px; row-gap: 0 !important; align-items: start; }
       .year-extra > summary, .year-extra-sub > summary { cursor: pointer; padding: 6px 10px; }
       .year-extra-sub { margin-left: 10px; }
       .year-extra-sub > div { display: flex; flex-direction: column; gap: 4px; }
@@ -3220,6 +3223,21 @@
             </div>
          </div>
       </div>
+   <script>
+      // Pack the past-years cards: span each card over as many 2px grid rows as it is tall
+      // (plus the 16px gap), so short cards do not leave empty space under them.
+      (function () {
+         var grid = document.querySelector('.modern-years-grid');
+         if (!grid || !window.ResizeObserver) return;
+         var GAP = 16, ROW = 2;
+         grid.classList.add('masonry');
+         function fit(card) {
+            card.style.gridRowEnd = 'span ' + Math.ceil((card.getBoundingClientRect().height + GAP) / ROW);
+         }
+         var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { fit(e.target); }); });
+         grid.querySelectorAll('.modern-year-card').forEach(function (card) { fit(card); ro.observe(card); });
+      })();
+   </script>
    </section>
 
    <!-- News Section -->
