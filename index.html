@@ -1041,6 +1041,38 @@
       /* Masonry: each year card keeps its own height; the card below moves up into the gap.
          Only applied once the script below has run, so without JS the grid stays a plain grid. */
       .modern-years-grid.masonry { grid-auto-rows: 2px; row-gap: 0 !important; align-items: start; }
+      /* Phones: same design, tighter. */
+      @media (max-width: 640px) {
+         .section, .features { padding-top: 12px !important; padding-bottom: 12px !important; }
+         .announce-section { padding-bottom: 0 !important; }
+         .featured-article .featured-content { padding: 14px 16px !important; }
+         .announce-card .featured-content { padding: 12px 16px !important; gap: 6px 10px; }
+         .announce-title { font-size: 17px; line-height: 1.3; }
+         .featured-title { font-size: 19px !important; line-height: 1.25 !important; margin-bottom: 6px !important; }
+         .featured-excerpt { font-size: 14px !important; margin-bottom: 10px !important; }
+         .featured-meta { flex-wrap: wrap; gap: 4px 8px !important; }
+         .featured-date { font-size: 13px !important; white-space: nowrap; }
+         .featured-tags { flex-wrap: wrap; gap: 4px !important; }
+         .featured-tags .tag { font-size: 11px !important; padding: 2px 8px !important; }
+         /* IZhO / interview: text and picture side by side, picture small */
+         .featured-article div[style*="grid-template-columns: 2"] { display: grid !important; grid-template-columns: 1fr 96px !important; gap: 10px !important; }
+         .featured-article img[alt="IZhO 2026 Logo"], .featured-article img[alt="Андрей Коцевич"] { max-width: 96px !important; margin: 0 !important; }
+         .featured-content div[style*="flex-wrap: wrap"] > span { flex-basis: 100%; }
+         .featured-content div[style*="flex-wrap: wrap"] > a.ui-btn { flex: 1 1 0; justify-content: center; padding: 8px 10px !important; font-size: 14px !important; }
+         .featured-content a.read-more { padding: 8px 14px !important; }
+         .section-title { font-size: 22px !important; line-height: 1.25; margin-bottom: 8px; }
+         /* past years: two columns of compact year cards, tap a card to open it */
+         .modern-years-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 10px !important; margin-left: 0 !important; margin-right: 0 !important; }
+         .modern-year-card, .year-links, .year-multi { min-width: 0; }
+         .year-multi { overflow-wrap: anywhere; }
+         .featured-title img { width: 18px !important; height: 18px !important; }
+         .modern-years-grid.compact .modern-year-card { padding: 10px 12px !important; cursor: pointer; }
+         .modern-years-grid.compact .modern-year-card:not(.open) .year-links { display: none; }
+         .modern-years-grid.compact .modern-year-card.open { grid-column: 1 / -1; cursor: default; }
+         .modern-years-grid.compact .modern-year-card:not(.open) .year-header { margin-bottom: 0; }
+         .modern-years-grid.compact .year-number { font-size: 20px; }
+         .modern-years-grid.compact .year-city { font-size: 12px; padding: 3px 8px; }
+      }
       .year-extra > summary, .year-extra-sub > summary { cursor: pointer; padding: 6px 10px; }
       .year-extra-sub { margin-left: 10px; }
       .year-extra-sub > div { display: flex; flex-direction: column; gap: 4px; }
@@ -3262,11 +3294,24 @@
       (function () {
          var grid = document.querySelector('.modern-years-grid');
          if (!grid || !window.ResizeObserver) return;
-         var GAP = 16, ROW = 2;
+         var ROW = 2;
          grid.classList.add('masonry');
+         function gap() { return window.matchMedia('(max-width: 640px)').matches ? 10 : 16; }
          function fit(card) {
-            card.style.gridRowEnd = 'span ' + Math.ceil((card.getBoundingClientRect().height + GAP) / ROW);
+            card.style.gridRowEnd = 'span ' + Math.ceil((card.getBoundingClientRect().height + gap()) / ROW);
          }
+         // Phones: cards start closed except the newest year; tapping a card opens or closes it.
+         grid.classList.add('compact');
+         var cards = grid.querySelectorAll('.modern-year-card');
+         if (cards.length) cards[0].classList.add('open');
+         cards.forEach(function (card) {
+            card.addEventListener('click', function (e) {
+               if (!window.matchMedia('(max-width: 640px)').matches) return;
+               if (e.target.closest('a, summary, button')) return;
+               card.classList.toggle('open');
+               if (card.classList.contains('open')) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            });
+         });
          var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { fit(e.target); }); });
          grid.querySelectorAll('.modern-year-card').forEach(function (card) { fit(card); ro.observe(card); });
       })();
