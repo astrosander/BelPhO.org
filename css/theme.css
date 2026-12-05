@@ -89,7 +89,7 @@ html { scroll-padding-top: 84px; }
   /* language switch on the logo row, so the five menu items fit on one line */
   .site-header .header-content { position: relative; }
   .site-header .container { padding: 0 12px; }
-  .site-header li.i18n-li { position: absolute; top: 7px; right: 0; }
+  .site-header li.i18n-li { position: absolute; top: 7px; right: 12px; }
   .site-header .i18n-switch { font-size: 13px; }
   .site-header .i18n-switch button { padding: 6px 10px; }
   .site-header .site-nav { -webkit-mask-image: none; mask-image: none; }
