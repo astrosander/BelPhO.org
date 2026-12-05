@@ -1019,19 +1019,22 @@
       .announce-section { padding-bottom: 0 !important; }
       .announce-card .featured-content { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 24px !important; }
       .announce-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--c-ink); }
-      .stage2-card .featured-content { display: flex; flex-direction: column; gap: 12px; padding: 18px 24px !important; }
+      .stage2-card .featured-content { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px !important; }
       .stage2-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-      .stage2-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .stage2-row .ui-btn { flex: 0 1 160px; }
-      .stage2-grade { min-width: 72px; font-weight: 700; color: var(--c-ink); }
-      .stage2-tour { font-weight: 700; color: var(--c-ink-2); margin-top: 4px; }
-      .stage2-topic { color: var(--c-ink-2); font-style: italic; }
+      /* two rounds side by side; each row: label column + three equal buttons */
+      .stage2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; align-items: start; }
+      .stage2-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .stage2-tour { font-weight: 700; color: var(--c-ink-2); margin-bottom: 2px; }
+      .stage2-row { display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; min-height: 38px; }
+      .stage2-row .ui-btn { width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; text-align: center; justify-content: center; }
+      .stage2-grade { font-weight: 700; color: var(--c-ink); line-height: 1.2; }
+      .stage2-topic { display: block; font-weight: 400; font-style: italic; color: var(--c-ink-2); font-size: 13px; margin-top: 2px; }
+      @media (max-width: 1000px) { .stage2-grid { grid-template-columns: 1fr; } }
       @media (max-width: 640px) {
-         .stage2-grade { flex-basis: 100%; }
-         .stage2-row .ui-btn { flex: 1 1 28%; min-width: 0; padding-left: 2px; padding-right: 2px; font-size: 13px; white-space: normal; text-align: center; }
-         /* experimental rows: "10 класс «Мёртвый объём»" on one line, the buttons below */
-         .stage2-row--exp .stage2-grade { flex-basis: auto; order: -2; }
-         .stage2-row--exp .stage2-topic { order: -1; flex: 1 1 50%; }
+         .stage2-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
+         .stage2-grade { grid-column: 1 / -1; margin-top: 4px; }
+         .stage2-topic { display: inline; margin-left: 6px; }
+         .stage2-row .ui-btn { padding-left: 2px; padding-right: 2px; font-size: 13px; white-space: normal; }
       }
       .year-extra, .year-extra-sub { margin: 4px 0; font-size: 13px; }
       .year-multi { padding: 6px 10px; background: var(--bg-color); border-radius: 4px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
@@ -1235,39 +1238,43 @@
                   <span class="ui-tag">II этап</span>
                   <h2 class="announce-title">Второй этап Республиканской олимпиады по учебному предмету «Физика» 2026/2027 учебный год</h2>
                </div>
-               <div class="stage2-tour">Теоретический тур</div>
-               <div class="stage2-row">
-                  <span class="stage2-grade">9 класс</span>
-                  <a href="problems/second/2026/2026_second_9_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                  <a href="problems/second/2026/2026_second_9_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                  <a href="problems/second/2026/2026_second_9_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
-               </div>
-               <div class="stage2-row">
-                  <span class="stage2-grade">10 класс</span>
-                  <a href="problems/second/2026/2026_second_10_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                  <a href="problems/second/2026/2026_second_10_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                  <a href="problems/second/2026/2026_second_10_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
-               </div>
-               <div class="stage2-row">
-                  <span class="stage2-grade">11 класс</span>
-                  <a href="problems/second/2026/2026_second_11_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                  <a href="problems/second/2026/2026_second_11_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                  <a href="problems/second/2026/2026_second_11_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
-               </div>
-               <div class="stage2-tour">Экспериментальный тур</div>
-               <div class="stage2-row stage2-row--exp">
-                  <span class="stage2-grade">10 класс</span>
-                  <a href="problems/second/2026/2026_second_10_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                  <a href="problems/second/2026/2026_second_10_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                  <a href="problems/second/2026/2026_second_10_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
-                  <span class="stage2-topic">«Мёртвый объём»</span>
-               </div>
-               <div class="stage2-row stage2-row--exp">
-                  <span class="stage2-grade">11 класс</span>
-                  <a href="problems/second/2026/2026_second_11_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                  <a href="problems/second/2026/2026_second_11_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                  <a href="problems/second/2026/2026_second_11_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
-                  <span class="stage2-topic">«Рычаг»</span>
+               <div class="stage2-grid">
+                  <div class="stage2-block">
+                     <div class="stage2-tour">Теоретический тур</div>
+                     <div class="stage2-row">
+                        <span class="stage2-grade">9 класс</span>
+                        <a href="problems/second/2026/2026_second_9_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                        <a href="problems/second/2026/2026_second_9_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                        <a href="problems/second/2026/2026_second_9_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                     </div>
+                     <div class="stage2-row">
+                        <span class="stage2-grade">10 класс</span>
+                        <a href="problems/second/2026/2026_second_10_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                        <a href="problems/second/2026/2026_second_10_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                        <a href="problems/second/2026/2026_second_10_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                     </div>
+                     <div class="stage2-row">
+                        <span class="stage2-grade">11 класс</span>
+                        <a href="problems/second/2026/2026_second_11_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                        <a href="problems/second/2026/2026_second_11_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                        <a href="problems/second/2026/2026_second_11_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                     </div>
+                  </div>
+                  <div class="stage2-block">
+                     <div class="stage2-tour">Экспериментальный тур</div>
+                     <div class="stage2-row">
+                        <span class="stage2-grade">10 класс<span class="stage2-topic">«Мёртвый объём»</span></span>
+                        <a href="problems/second/2026/2026_second_10_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                        <a href="problems/second/2026/2026_second_10_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                        <a href="problems/second/2026/2026_second_10_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
+                     </div>
+                     <div class="stage2-row">
+                        <span class="stage2-grade">11 класс<span class="stage2-topic">«Рычаг»</span></span>
+                        <a href="problems/second/2026/2026_second_11_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                        <a href="problems/second/2026/2026_second_11_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                        <a href="problems/second/2026/2026_second_11_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
+                     </div>
+                  </div>
                </div>
             </div>
          </article>
