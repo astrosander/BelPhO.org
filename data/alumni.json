@@ -1482,7 +1482,7 @@
     "totalContestants": 277,
     "profileImage": "img/teams/YAUHENI DZIADKOU.jpg",
     "currentStatus": "Студент университета",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1577,7 +1577,7 @@
     "totalContestants": 251,
     "profileImage": "img/teams/YAUHENI DZIADKOU.jpg",
     "currentStatus": "Студент университета",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": [
@@ -1699,7 +1699,7 @@
     "totalContestants": 262,
     "profileImage": "img/teams/Dzianis Dziadkou.jpg",
     "currentStatus": "Разработчик",
-    "university": "Московский физико-технический институт (ФРКТ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Software Developer",
     "achievements": [
@@ -1741,7 +1741,7 @@
     "totalContestants": 262,
     "profileImage": "img/teams/Mikita Tsybliyenka.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ФРКТ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": [
@@ -1782,7 +1782,7 @@
     "totalContestants": 302,
     "profileImage": "img/teams/Владислав Багинский.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1800,7 +1800,7 @@
     "totalContestants": 302,
     "profileImage": "img/teams/Александр Копертехов.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1837,7 +1837,7 @@
     "totalContestants": 302,
     "profileImage": "img/teams/yana.jpg",
     "currentStatus": "Студентка",
-    "university": "Московский физико-технический институт",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студентка",
     "achievements": []
@@ -1856,7 +1856,7 @@
     "totalContestants": 135,
     "profileImage": "img/teams/alina_polonskay.jpg",
     "currentStatus": "Студентка физического факультета",
-    "university": "Московский физико-технический институт (ФРКТ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Physics Student at MIPT",
     "achievements": [
@@ -1879,7 +1879,7 @@
     "totalContestants": 135,
     "profileImage": "img/teams/hursin_2024.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1897,7 +1897,7 @@
     "totalContestants": 135,
     "profileImage": "img/teams/ersh_2024.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ФПМИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1918,7 +1918,7 @@
     "totalContestants": 135,
     "profileImage": "img/teams/Артём Левко.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ФРКТ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1939,7 +1939,7 @@
     "totalContestants": 135,
     "profileImage": "img/teams/Ilya_Ivanov.JPG",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "achievements": []
@@ -1996,7 +1996,7 @@
     ],
     "profileImage": "img/teams/Эдгар Анципорович.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ФПМИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "socialLinks": [
@@ -2025,7 +2025,7 @@
     ],
     "profileImage": "img/teams/Ростислав Гузеев.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "socialLinks": [
@@ -2059,7 +2059,7 @@
     ],
     "profileImage": "img/teams/София Пшеничная.jpg",
     "currentStatus": "Студентка",
-    "university": "Московский физико-технический институт (ФРКТ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студентка"
   },
@@ -2105,7 +2105,7 @@
     ],
     "profileImage": "img/teams/Димитрий Гнедько.jpg",
     "currentStatus": "Студент",
-    "university": "Московский физико-технический институт (ЛФИ)",
+    "university": "Физтех (МФТИ)",
     "country": "Россия",
     "profession": "Студент",
     "socialLinks": [
