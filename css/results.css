@@ -1,0 +1,59 @@
+/* Results pages (/results/…). Sorting and filtering: /js/results-table.js */
+body { margin: 0; font-family: var(--font); background: var(--c-surface-2); color: var(--c-ink); }
+.page { max-width: 1240px; margin: 0 auto; padding: 28px 24px 48px; box-sizing: border-box; }
+.back { display: inline-block; margin-bottom: 14px; color: var(--c-brand); text-decoration: none; font-size: var(--fs-sm); }
+.back:hover { text-decoration: underline; }
+h1 { font-size: var(--fs-2xl); margin: 0 0 6px; line-height: 1.25; }
+h2.rt-title { font-size: var(--fs-xl); margin: 32px 0 10px; }
+.sub { color: var(--c-ink-2); margin: 0 0 14px; font-size: var(--fs-md); line-height: 1.5; }
+.how { color: var(--c-ink-2); margin: 0 0 18px; font-size: var(--fs-sm); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.tabs .ui-btn { padding: 7px 16px; text-decoration: none; border: 1px solid var(--c-brand); border-radius: 8px; font-size: var(--fs-sm); font-weight: 600; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; }
+table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+.rt th, .rt td { border-bottom: 1px solid var(--c-line); padding: 8px 10px; text-align: left; vertical-align: middle; }
+.rt thead th { background: var(--c-brand-tint); color: var(--c-ink); font-weight: 600; white-space: nowrap; }
+.rt thead tr.max th { font-weight: 400; color: var(--c-ink-2); background: var(--c-surface-2); }
+.rt th.c, .rt td.sc, .rt td.num, .rt td.place { text-align: center; white-space: nowrap; }
+.rt td.num { color: var(--c-ink-2); }
+.rt td.place { font-weight: 700; }
+.rt td.name { font-weight: 600; min-width: 170px; }
+.rt td.school { min-width: 220px; color: var(--c-ink-2); }
+.rt td.teacher { min-width: 170px; color: var(--c-ink-2); }
+.rt td.region { white-space: nowrap; color: var(--c-ink-2); }
+.rt td.sum, .rt td.total { font-weight: 600; }
+.rt td.total { color: var(--c-brand-dark); }
+.rt tr.d1 td.place, .rt td.dip.d1 { color: #b8860b; font-weight: 700; }
+.rt tr.d2 td.place, .rt td.dip.d2 { color: #6b7280; font-weight: 700; }
+.rt tr.d3 td.place, .rt td.dip.d3 { color: #a0522d; font-weight: 700; }
+.rt td.dip { text-align: center; white-space: nowrap; }
+.rt tbody tr:last-child td { border-bottom: none; }
+.rt tbody tr:hover td { background: var(--c-surface-2); }
+/* sorting */
+.rt th.rt-sort { cursor: pointer; user-select: none; }
+.rt th.rt-sort:hover { color: var(--c-brand); }
+.rt th.rt-sort::after { content: ' ↕'; color: var(--c-muted); font-weight: 400; }
+.rt th.rt-asc::after { content: ' ↑'; color: var(--c-brand); }
+.rt th.rt-desc::after { content: ' ↓'; color: var(--c-brand); }
+/* filtering */
+.rt td.f:not(:has(.fv)), .rt td.f .fv { cursor: pointer; border-radius: 4px; }
+.rt td.f:not(:has(.fv)):hover, .rt td.f .fv:hover { color: var(--c-brand); text-decoration: underline; }
+.rt td.f .fv { display: inline; }
+.rt td.rt-on, .rt .fv.rt-on { color: var(--c-brand-dark); background: var(--c-brand-tint); font-weight: 600; }
+.rt-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; font-size: var(--fs-sm); }
+.rt-bar[hidden] { display: none; }
+.rt-bar-label { color: var(--c-ink-2); }
+.rt-chip, .rt-clear { font: inherit; border: 1px solid var(--c-brand); background: var(--c-brand-tint); color: var(--c-brand-dark); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.rt-clear { background: var(--c-surface); }
+.rt-chip:hover, .rt-clear:hover { background: var(--c-brand); color: #fff; }
+.rt-count { color: var(--c-ink-2); }
+/* results index */
+.rlist { display: grid; gap: 12px; padding: 0; margin: 18px 0 0; list-style: none; }
+.rlist a { display: block; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; padding: 14px 18px; color: var(--c-ink); text-decoration: none; }
+.rlist a:hover { border-color: var(--c-brand); }
+.rlist b { display: block; font-size: var(--fs-lg); margin-bottom: 2px; }
+.rlist span { color: var(--c-ink-2); font-size: var(--fs-sm); }
+@media (max-width: 640px) {
+  .page { padding: 18px 12px 36px; }
+  h1 { font-size: var(--fs-xl); }
+}
