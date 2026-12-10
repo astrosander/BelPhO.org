@@ -1,5 +1,7 @@
 /* Results pages (/results/…). Sorting and filtering: /js/results-table.js */
-body { margin: 0; font-family: var(--font); background: var(--c-surface-2); color: var(--c-ink); }
+body { margin: 0; font-family: var(--font); background: var(--c-surface-2); color: var(--c-ink); min-height: 100vh; display: flex; flex-direction: column; }
+body > .site-header, body > .site-footer { flex-shrink: 0; }
+body > main.page { flex: 1 0 auto; width: 100%; }
 .page { max-width: 1240px; margin: 0 auto; padding: 28px 24px 48px; box-sizing: border-box; }
 .back { display: inline-block; margin-bottom: 14px; color: var(--c-brand); text-decoration: none; font-size: var(--fs-sm); }
 .back:hover { text-decoration: underline; }
@@ -32,9 +34,7 @@ table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
 /* sorting */
 .rt th.rt-sort { cursor: pointer; user-select: none; }
 .rt th.rt-sort:hover { color: var(--c-brand); }
-.rt th.rt-sort::after { content: ' ↕'; color: var(--c-muted); font-weight: 400; }
-.rt th.rt-asc::after { content: ' ↑'; color: var(--c-brand); }
-.rt th.rt-desc::after { content: ' ↓'; color: var(--c-brand); }
+.rt th.rt-asc, .rt th.rt-desc { color: var(--c-brand); text-decoration: underline; text-underline-offset: 4px; }
 /* filtering */
 .rt td.f:not(:has(.fv)), .rt td.f .fv { cursor: pointer; border-radius: 4px; }
 .rt td.f:not(:has(.fv)):hover, .rt td.f .fv:hover { color: var(--c-brand); text-decoration: underline; }
