@@ -82,3 +82,10 @@ table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
   .page { padding: 18px 12px 36px; }
   h1 { font-size: var(--fs-xl); }
 }
+
+/* groups (diplomas, countries): a solid line after each */
+.rt tbody tr.rt-break td { border-bottom: 2px solid var(--c-ink-2); }
+.rt-cards .rt tbody tr.rt-break { margin-bottom: 22px; position: relative; }
+.rt-cards .rt tbody tr.rt-break::after { content: ''; position: absolute; left: 0; right: 0; bottom: -13px; border-bottom: 2px solid var(--c-ink-2); }
+.rt-section[hidden] { display: none; }
+.rt-section + .rt-section { margin-top: 8px; }
