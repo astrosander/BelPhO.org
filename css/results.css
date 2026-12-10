@@ -11,18 +11,19 @@ h2.rt-title { font-size: var(--fs-xl); margin: 32px 0 10px; }
 .how { color: var(--c-ink-2); margin: 0 0 18px; font-size: var(--fs-sm); }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
 .tabs .ui-btn { padding: 7px 16px; text-decoration: none; border: 1px solid var(--c-brand); border-radius: 8px; font-size: var(--fs-sm); font-weight: 600; }
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; }
+.table-wrap { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; overflow: hidden; }
 table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
-.rt th, .rt td { border-bottom: 1px solid var(--c-line); padding: 8px 10px; text-align: left; vertical-align: middle; }
-.rt thead th { background: var(--c-brand-tint); color: var(--c-ink); font-weight: 600; white-space: nowrap; }
+.rt th, .rt td { overflow-wrap: normal; word-break: normal; }
+.rt th, .rt td { border-bottom: 1px solid var(--c-line); padding: 8px 8px; text-align: left; vertical-align: middle; }
+.rt thead th { background: var(--c-brand-tint); color: var(--c-ink); font-weight: 600; overflow-wrap: normal; }
 .rt thead tr.max th { font-weight: 400; color: var(--c-ink-2); background: var(--c-surface-2); }
 .rt th.c, .rt td.sc, .rt td.num, .rt td.place { text-align: center; white-space: nowrap; }
 .rt td.num { color: var(--c-ink-2); }
 .rt td.place { font-weight: 700; }
-.rt td.name { font-weight: 600; min-width: 170px; }
-.rt td.school { min-width: 220px; color: var(--c-ink-2); }
-.rt td.teacher { min-width: 170px; color: var(--c-ink-2); }
-.rt td.region { white-space: nowrap; color: var(--c-ink-2); }
+.rt td.name { font-weight: 600; overflow-wrap: normal; }
+.rt td.school { color: var(--c-ink-2); }
+.rt td.teacher { color: var(--c-ink-2); }
+.rt td.region { color: var(--c-ink-2); overflow-wrap: normal; }
 .rt td.sum, .rt td.total { font-weight: 600; }
 .rt td.total { color: var(--c-brand-dark); }
 .rt tr.d1 td.place, .rt td.dip.d1 { color: #b8860b; font-weight: 700; }
@@ -53,6 +54,30 @@ table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
 .rlist a:hover { border-color: var(--c-brand); }
 .rlist b { display: block; font-size: var(--fs-lg); margin-bottom: 2px; }
 .rlist span { color: var(--c-ink-2); font-size: var(--fs-sm); }
+/* sort control for the card layout */
+.rt-msort { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.rt-msort select { font: inherit; color: var(--c-ink); border: 1px solid var(--c-line); border-radius: 8px; padding: 5px 8px; background: var(--c-surface); max-width: 60vw; }
+@media (max-width: 1300px) {
+  table.rt { font-size: 13px; }
+  .rt th, .rt td { padding: 7px 5px; }
+}
+/* a table wider than the page is shown as cards (results-table.js sets .rt-cards), so nothing scrolls sideways */
+.rt-msort.on { display: flex; }
+.table-wrap.rt-cards { background: none; border: none; border-radius: 0; overflow: visible; }
+.rt-cards table.rt, .rt-cards .rt tbody { display: block; width: 100%; }
+.rt-cards .rt thead { display: none; }
+.rt-cards .rt tbody tr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 12px; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+.rt-cards .rt tbody tr[hidden] { display: none; }
+.rt-cards .rt tbody tr:hover td { background: none; }
+.rt-cards .rt td { border: none; padding: 0; text-align: left; font-size: 14px; }
+.rt-cards .rt td.num { display: none; }
+.rt-cards .rt td.place { order: 0; align-self: center; min-width: 22px; text-align: left; }
+.rt-cards .rt td.name { order: 1; flex: 1 1 60%; align-self: center; font-size: 15px; }
+.rt-cards .rt td.region, .rt-cards .rt td.school, .rt-cards .rt td.teacher { order: 2; flex: 1 1 100%; font-size: 13px; }
+.rt-cards .rt td.sc, .rt-cards .rt td.dip { order: 3; display: inline-flex; flex-direction: column; align-items: center; min-width: 30px; }
+.rt-cards .rt td.sc::before, .rt-cards .rt td.dip::before { content: attr(data-label); font-size: 11px; font-weight: 500; color: var(--c-muted); white-space: nowrap; margin-bottom: 1px; }
+.rt-cards .rt td.sc:empty { display: none; }
+.rt-cards .rt td.total { font-size: 15px; }
 @media (max-width: 640px) {
   .page { padding: 18px 12px 36px; }
   h1 { font-size: var(--fs-xl); }
