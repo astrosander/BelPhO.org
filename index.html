@@ -1029,6 +1029,10 @@
       .stage2-row .ui-btn { width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; white-space: nowrap; text-align: center; justify-content: center; }
       .stage2-grade { font-weight: 700; color: var(--c-ink); line-height: 1.2; }
       .stage2-row .stage2-sol { grid-column: 3; }
+      .stage2-results { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--c-line); }
+      .stage2-results .stage2-tour { margin: 0; }
+      .stage2-results .ui-btn { min-width: 130px; justify-content: center; }
+      .stage2-note { color: var(--c-ink-2); font-size: 13px; font-style: italic; }
       .stage2-topic { display: block; font-weight: 400; font-style: italic; color: var(--c-ink-2); font-size: 13px; margin-top: 2px; }
       @media (max-width: 1000px) { .stage2-grid { grid-template-columns: 1fr; } }
       @media (max-width: 640px) {
@@ -1291,6 +1295,11 @@
                         <a href="problems/second/2026/2026_second_11_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
                         <a href="problems/second/2026/2026_second_11_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
                      </div>
+                  </div>
+                  <div class="stage2-results">
+                     <div class="stage2-tour">Результаты</div>
+                     <a href="/results/2026-second-10/" class="ui-btn ui-btn--solid">10 класс</a>
+                     <span class="stage2-note">г. Гродно, неполные данные</span>
                   </div>
                </div>
             </div>
