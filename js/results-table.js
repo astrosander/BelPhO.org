@@ -238,9 +238,16 @@
           else td.classList.toggle('rt-on', !!k && filters[k] !== undefined && td.textContent.trim() === filters[k]);
         });
       });
-      b.section.hidden = kinds.length > 0 && n === 0;
+      b.n = n;
       shown += n; all += b.rows.length;
       breaks(b);
+    });
+    // a table with no matching rows hides (with its sub-heading); a section hides when all its tables are empty
+    blocks.forEach(function (b) {
+      var off = kinds.length > 0 && b.n === 0, h = b.wrap.previousElementSibling;
+      b.wrap.hidden = off;
+      if (h && h.classList.contains('rt-sub')) h.hidden = off;
+      b.section.hidden = kinds.length > 0 && !blocks.some(function (o) { return o.section === b.section && o.n > 0; });
     });
     if (!bar) return;
     bar.hidden = kinds.length === 0;
@@ -303,6 +310,34 @@
     fitAll();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // Grade tabs (<div class="tabs" data-tabs>): one grade at a time, the first tab (or the one in the URL
+  // hash) open, the active button highlighted. While a value filter is on, every grade with matching
+  // rows is shown, so page-wide filtering keeps working.
+  function initTabs() {
+    var tabs = document.querySelector('.tabs[data-tabs]');
+    if (!tabs) return;
+    var links = Array.prototype.slice.call(tabs.querySelectorAll('a[href^="#"]'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function show(id, push) {
+      var k = links.findIndex(function (a) { return a.getAttribute('href') === '#' + id; });
+      if (k < 0) k = 0;
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === k); a.setAttribute('aria-selected', i === k ? 'true' : 'false'); });
+      secs.forEach(function (sec, i) { if (sec) sec.classList.toggle('rt-off', i !== k); });
+      if (push && history.replaceState) history.replaceState(null, '', '#' + secs[k].id);
+      fitAll();
+    }
+    tabs.setAttribute('role', 'tablist');
+    links.forEach(function (a) {
+      a.setAttribute('role', 'tab');
+      a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+    show(location.hash.slice(1), false);
+    if (bar && window.MutationObserver) new MutationObserver(function () {
+      document.body.classList.toggle('rt-filtering', !bar.hidden); fitAll();
+    }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  function start() { init(); initTabs(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

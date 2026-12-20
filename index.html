@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
    <meta charset="UTF-8">
-<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=9fd06ede"></script>
+<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=332ae9bc"></script>
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>BelPhO - Белорусские физические олимпиады</title>
    <meta name="keywords" content="belarusian physics olympiad, белорусские, беларусские, физические, олимпиады, belpho, BelPhO">
@@ -371,6 +371,198 @@
             letter-spacing: 1px;
          }
       }
+
+      /* III stage countdown card */
+      #countdown-container[hidden], #countdown-container [hidden] { display: none !important; }
+      /* Stages ladder: IV on top, bigger and darker marks for the higher stages */
+      .ladder { list-style: none; margin: 0; padding: 0; }
+      .step { --m: 40px; position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; padding-bottom: 18px; }
+      .step:last-child { padding-bottom: 0; }
+      .step-iv { --m: 58px; } .step-iii { --m: 50px; } .step-ii { --m: 42px; }
+      .step-mark { grid-column: 1; justify-self: center; width: var(--m); height: var(--m); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+         font-weight: 700; font-size: calc(var(--m) * 0.36); letter-spacing: 0.5px; position: relative; z-index: 1; box-sizing: border-box; }
+      .step-iv .step-mark { background: var(--c-brand-dark); color: #fff; }
+      .step-iii .step-mark { background: var(--c-brand); color: #fff; box-shadow: 0 0 0 6px var(--c-brand-tint); }
+      .step-ii .step-mark { background: var(--c-brand-tint); color: var(--c-brand); border: 2px solid var(--c-brand); }
+      .step-body { grid-column: 2; min-width: 0; display: flex; flex-direction: column; gap: 14px; min-height: var(--m); justify-content: center; }
+      /* the line: ::after joins the mark to the stage above, ::before to the stage below */
+      .step::before, .step::after { content: ''; position: absolute; left: 31px; width: 2px; }
+      .step::before { top: calc(var(--m) / 2); bottom: 0; }
+      .step::after { top: 0; height: calc(var(--m) / 2); }
+      .step:first-child::after, .step:last-child::before { display: none; }
+      .step.is-next::before, .step.is-now::after { background: repeating-linear-gradient(180deg, var(--c-muted) 0 5px, transparent 5px 10px); }
+      .step.is-now::before, .step.is-done::after, .step.is-done::before { background: var(--c-brand); }
+      .step-links { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--c-line); }
+      .step-links .stage2-tour { margin: 0; }
+      .step-links .ui-btn { min-width: 110px; padding: 6px 12px; }
+      .step-where { font-weight: 600; color: var(--c-ink); }
+      .cd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 22px; flex-wrap: nowrap; }
+      .cd-row .cd-head { flex: none; }
+      .cd-row .cd-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .step-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+      .step-side { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+      .step-side-links { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+      .step-side .stage2-tour { margin: 0; }
+      .step-side .ui-btn { min-width: 0; padding: 6px 12px; }
+      .cd-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .cd-time { display: flex; align-items: flex-start; gap: 6px; }
+      .cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 44px; }
+      .cd-num { font-size: 28px; font-weight: 700; line-height: 1; color: var(--c-brand); font-variant-numeric: tabular-nums; }
+      .cd-sep { font-size: 28px; font-weight: 700; line-height: 1; color: var(--c-muted); }
+      .cd-lbl { font-size: 12px; color: var(--c-ink-2); margin-top: 4px; }
+      /* the clock: one carrot hole above each unit; unit + separator = 90px = the pen's hole pitch (35 + 55) */
+      .cd-clock { display: flex; flex-direction: column; flex: none; }
+      .cd-clock .carrots-box { padding: 32px 0 0 14.5px; margin-bottom: 0; }
+      .cd-clock .cd-time { gap: 0; }
+      .cd-clock .cd-unit { width: 64px; min-width: 0; }
+      .cd-clock .cd-sep { width: 26px; text-align: center; }
+      .carrots .carrot-container:nth-of-type(4) .carrot { animation: growing-carrot 4s linear 3s infinite; }
+      /* the colons blink once a second, on the same beat as the carrots and the seconds digit (synced in JS) */
+      /* the colons do not move: on each beat they light up (grey to brand blue) while a carrot pops
+         (0-0.48 s), stay lit while it settles, then fade before the next beat */
+      .cd-clock .cd-sep { animation: cd-blink 1s linear infinite; }
+      @keyframes cd-blink {
+         0%   { color: var(--c-muted); opacity: 0.35; }
+         48%  { color: var(--c-brand); opacity: 1; }
+         66%  { color: var(--c-brand); opacity: 1; }
+         100% { color: var(--c-muted); opacity: 0.35; }
+      }
+      @media (prefers-reduced-motion: reduce) { .cd-clock .cd-sep { animation: none; } }
+      @media (max-width: 768px) {
+         .step { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding-bottom: 20px; }
+         .step-iv { --m: 44px; } .step-iii { --m: 38px; } .step-ii { --m: 32px; }
+         .step::before, .step::after { left: 21px; }
+         .step-iii .step-mark { box-shadow: 0 0 0 4px var(--c-brand-tint); }
+         .cd-row { gap: 10px 16px; flex-wrap: wrap; justify-content: flex-start; }
+         .cd-row .cd-head { flex: 1 1 100%; }
+         .step-side { margin-left: 0; width: 100%; }
+         .step-links .ui-btn { min-width: 0; }
+         .cd-num, .cd-sep { font-size: 24px; }
+         .cd-clock { zoom: 0.8; }
+      }
+
+      /* Carrots: "#Codevember - Day#3 - Carrot", Copyright (c) Al R, MIT License,
+         https://codepen.io/AlR/pen/wQvpdm . Original CSS; only the mask colour (the hole's
+         box-shadow) is the card's white instead of the pen's #745B3A. .carrots-box gives the
+         leaves room above and stops the mask under the holes. */
+      .carrots-box { box-sizing: content-box; overflow: hidden; padding: 40px 14px 0; height: 25px; flex: none; }
+      .carrots { position: relative; display: flex; }
+      .carrots .carrot {
+         position: absolute;
+         top: 20px;
+         animation: growing-carrot 4s linear 0s infinite;
+      }
+      .carrots .carrot-container:nth-of-type(2) .carrot {
+         animation: growing-carrot 4s linear 1s infinite;
+      }
+      .carrots .carrot-container:nth-of-type(3) .carrot {
+         animation: growing-carrot 4s linear 2s infinite;
+      }
+      .carrots .carrot-container {
+         background-color: #503f28;
+         border: none;
+         border-top: 5px solid #3b2f1e;
+         border-radius: 100%;
+         box-sizing: border-box;
+         height: 20px;
+         margin-right: 55px;
+         width: 35px;
+      }
+      .carrots .carrot-container:last-of-type {
+         margin-right: 0;
+      }
+      .carrots .carrot-item--leaves {
+         background-color: #2c5845;
+         border-radius: 200% 20%;
+         height: 30px;
+         position: relative;
+         transform: translate(100%, 0);
+         left: 50%;
+         width: 10px;
+         z-index: 100;
+      }
+      .carrots .carrot-item--leaves::before,
+      .carrots .carrot-item--leaves::after {
+         content: "";
+         position: absolute;
+      }
+      .carrots .carrot-item--leaves::before {
+         background-color: #33644f;
+         border-radius: 20% 200%;
+         bottom: 0;
+         left: -5px;
+         height: 15px;
+         width: 10px;
+      }
+      .carrots .carrot-item--leaves::after {
+         background-color: #3a745b;
+         border-radius: 300% 30%;
+         height: 20px;
+         width: 7px;
+         right: -2px;
+         bottom: -2px;
+         transform: rotate(30deg);
+      }
+      .carrots .carrot-item--root {
+         border: none;
+         border-top: 5px solid #b66802;
+         border-radius: 100% 100% 0 0;
+         height: 25px;
+         top: 25px;
+         left: 0;
+         width: 35px;
+         background-color: #ec8702;
+         position: absolute;
+         box-sizing: border-box;
+      }
+      .carrots .carrot-hole {
+         position: absolute;
+         height: 70px;
+         overflow: hidden;
+         transform: translate(calc(-50% + 18px), 5px);
+         width: 135px;
+         z-index: 200;
+      }
+      .carrots .carrot-hole::before {
+         border-radius: 100%;
+         box-shadow: 0 0 0 55px var(--c-surface);
+         content: "";
+         height: 20px;
+         position: absolute;
+         transform: translate(calc(100% + 15px), -50%);
+         width: 35px;
+         z-index: 200;
+      }
+      /* The pen's pop and drop, on a fixed beat: a 4 s cycle (the pen: 6 s) with the carrots 1 s apart,
+         so on every whole second one carrot pops (0-0.66 s, the pen's curve) and the one that popped
+         two seconds earlier drops (2.00-2.24 s, the pen's 0.24 s drop). */
+      @keyframes growing-carrot {
+         0% {top: 20px}
+         12% {top: -30px}
+         13.5% {top: -24px}
+         15% {top: -27px}
+         16.5% {top: -24px}
+         50% {top: -24px}
+         56% {top: 20px}
+         100% {top: 20px}
+      }
+      @media (prefers-reduced-motion: reduce) {
+         .carrots .carrot { animation: none !important; top: -24px; }
+      }
+      /* with JS the carrots play (see cdCarrots below) instead of looping; the CSS loop stays as the no-JS fallback */
+      .carrots-js .carrots .carrot { animation: none !important; top: 20px; }
+      .carrots .carrot-item--leaves { transform-origin: 50% 100%; }
+      /* easter egg: books instead of carrots */
+      /* the easter-egg hint under the clock, shown for a few seconds after a poke */
+      .cd-clock { position: relative; }
+      .carrot-hint { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; white-space: nowrap;
+         font-size: 12px; font-style: italic; color: var(--c-ink-2); opacity: 0; pointer-events: none; transition: opacity 0.4s !important; }
+      .carrot-hint.on { opacity: 1; }
+      .carrots .carrot .book { display: none; position: absolute; left: 3px; top: 0; width: 29px; height: 41px; object-fit: cover;
+         border-radius: 2px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35); transform-origin: 50% 100%; }
+      .books-mode .carrots .carrot .book, .carrots .carrot.book-peek .book { display: block; }
+      .books-mode .carrots .carrot-item--leaves, .books-mode .carrots .carrot-item--root,
+      .carrots .carrot.book-peek .carrot-item--leaves, .carrots .carrot.book-peek .carrot-item--root { visibility: hidden; }
 
       .hero > * {
          position: relative;
@@ -1164,6 +1356,37 @@
       }
          /* Titles that are links: same look as the title, underline on hover only */
       .title-link { color: inherit; text-decoration: none; }
+      /* Hero button row: identical plain outlined boxes; the BelSO logo sits in the same box */
+      .hero-actions { gap: 16px; }
+      .hero-actions .btn, .hero-actions .belso-section {
+         box-sizing: border-box; height: 38px; padding: 0 14px !important; margin: 0; border-radius: 4px;
+         border: 2px solid rgba(255, 255, 255, 0.9) !important; background: rgba(20, 40, 72, 0.35) !important;
+         box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+         display: inline-flex; align-items: center; justify-content: center; width: auto;
+         font-size: 15px !important; font-weight: 400; letter-spacing: 0; color: #fff; white-space: nowrap;
+      }
+      .hero-actions .btn:hover { background: rgba(10, 24, 48, 0.75) !important; border-color: #fff !important; }
+      .hero-actions .belso-section, .hero-actions .belso-section:hover { border: none !important; background: none !important; padding: 0 4px !important; height: auto; }
+      .hero-actions .belso-link:hover, .hero-actions .belso-logo { transform: none !important; }
+      .hero-actions .belso-link { display: flex; align-items: center; width: auto; }
+      .hero-actions .belso-logo { max-height: 32px; width: auto; }
+      @media (max-width: 768px) {
+         .hero-actions { gap: 8px; flex-wrap: nowrap; }
+         .hero-actions .btn { height: 32px; padding: 0 9px !important; font-size: 13px !important; }
+         .hero-actions .belso-section { flex: none; }
+         .hero-actions .belso-logo { max-height: 18px; }
+      }
+      @media (max-width: 375px) { .hero-actions { flex-wrap: wrap; } }
+      /* Hero layout: large light title, larger subtitle, even spacing over the tinted photo */
+      @media (min-width: 769px) {
+         .hero { padding: 44px 0 26px !important; }
+         /* title on top, buttons at the bottom, the subtitle centred between them */
+         .hero-main { min-height: 256px; justify-content: space-between; }
+         .hero h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.15; margin: 0; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+         .hero-main > p { font-size: 22px; font-weight: 400; margin: 0; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+         .hero-actions { margin-top: 0; }
+         .hero-actions .btn { height: 44px; font-size: 16px !important; padding: 0 16px !important; }
+      }
       .title-link:hover, .title-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
    </style>
 </head>
@@ -1189,45 +1412,16 @@
    <section class="hero">
       <div class="container">
          <div class="hero-content-wrapper">
-            <!-- BelSO Section -->
-            <div class="belso-section">
-               <a href="https://belso.org/" target="_blank" rel="noopener noreferrer" class="belso-link">
-                  <span class="belso-text">BelSO объединяет белорусские научные олимпиады</span>
-                  <img src="https://belso.org/img/logo.svg" alt="BelSO" class="belso-logo">
-               </a>
-            </div>
-
             <!-- Main Hero Content -->
             <div class="hero-main">
                <h1>Белорусские физические олимпиады</h1>
                <p style="max-width: 100%;">BelPhO является национальной платформой физических олимпиад Беларуси</p>
                
-               <!-- Countdown Timer -->
-               <!-- <div class="countdown-container" id="countdown-container">
-                  <div class="countdown-title">До начала заключительного этапа республиканской олимпиады осталось:</div>
-                  <div class="countdown-grid">
-                     <div class="countdown-item">
-                        <div class="countdown-value" id="days">00</div>
-                        <div class="countdown-label">Дней</div>
-                     </div>
-                     <div class="countdown-item">
-                        <div class="countdown-value" id="hours">00</div>
-                        <div class="countdown-label">Часов</div>
-                     </div>
-                     <div class="countdown-item">
-                        <div class="countdown-value" id="minutes">00</div>
-                        <div class="countdown-label">Минут</div>
-                     </div>
-                     <div class="countdown-item">
-                        <div class="countdown-value" id="seconds">00</div>
-                        <div class="countdown-label">Секунд</div>
-                     </div>
-                  </div>
-               </div> -->
-               
                <div class="hero-actions">
-                  <a href="problems/" class="btn btn-primary">
-                     <i class="fas fa-search"></i>
+                  <div class="belso-section">
+                     <a href="https://belso.org/" target="_blank" rel="noopener noreferrer" class="belso-link" aria-label="BelSO"><img src="https://belso.org/img/logo.svg" alt="BelSO" class="belso-logo"></a>
+                  </div>
+                  <a href="problems/" class="btn btn-secondary">
                      Банк задач
                   </a>
                   <a href="/books/" class="btn btn-secondary">
@@ -1241,73 +1435,139 @@
          </div>
       </div>
    </section>
-   <section class="section announce-section">
-      <div class="container">
-         <article class="featured-article announce-card">
-            <div class="featured-content">
-               <span class="ui-tag">Анонс</span>
-               <h2 class="announce-title">Заключительный этап Республиканской олимпиады по физике пройдёт на весенних каникулах в Мозыре</h2>
-            </div>
-         </article>
-      </div>
-   </section>
 
    <!-- 2026/27 II этап (районный) -->
    <section class="section announce-section">
       <div class="container">
-         <article class="featured-article stage2-card">
+         <article class="featured-article stage2-card ladder-card">
             <div class="featured-content">
-               <div class="stage2-head">
-                  <span class="ui-tag">II этап</span>
-                  <h2 class="announce-title">Второй этап Республиканской олимпиады по учебному предмету «Физика» 2026/2027 учебный год</h2>
-               </div>
-               <div class="stage2-grid">
-                  <div class="stage2-block">
-                     <div class="stage2-tour">Теоретический тур</div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">9 класс</span>
-                        <a href="problems/second/2026/2026_second_9_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                        <a href="problems/second/2026/2026_second_9_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                        <a href="problems/second/2026/2026_second_9_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+               <ol class="ladder" aria-label="Этапы Республиканской олимпиады по физике 2026/2027">
+                  <li class="step step-iv is-next">
+                     <span class="step-mark">IV</span>
+                     <div class="step-body">
+                        <div class="step-head">
+                           <h2 class="announce-title">Заключительный этап Республиканской олимпиады по физике пройдёт на весенних каникулах в Мозыре</h2>
+                           <span class="stage2-note">22–26 марта 2027 года</span>
+                        </div>
                      </div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">10 класс</span>
-                        <a href="problems/second/2026/2026_second_10_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                        <a href="problems/second/2026/2026_second_10_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                        <a href="problems/second/2026/2026_second_10_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                  </li>
+                  <li class="step step-iii is-now">
+                     <span class="step-mark">III</span>
+                     <div class="step-body">
+                        <!-- countdown, times in Minsk time (UTC+3) -->
+                        <div class="cd-row" id="countdown-container">
+                           <div class="cd-head">
+                           <h2 class="announce-title" data-cd-title="theory">До начала теоретического тура осталось</h2>
+                                                <h2 class="announce-title" data-cd-title="exp" hidden>До начала экспериментального тура осталось</h2>
+                                                <h2 class="announce-title" data-cd-title="wait" hidden>Ожидаем результатов</h2>
+                              <span class="stage2-note">11–14 января 2027 года</span>
+                           </div>
+                           <div class="cd-clock">
+                              <div class="carrots-box" aria-hidden="true" title="Морковки любят, когда их тыкают почаще">
+                                 <div class="carrots">
+                                    <div class="carrot-container">
+                                       <div class="carrot">
+                                          <div class="carrot-item carrot-item--leaves"></div>
+                                          <div class="carrot-item--root"></div>
+                                       </div>
+                                       <div class="carrot-hole"></div>
+                                    </div>
+                                    <div class="carrot-container">
+                                       <div class="carrot">
+                                          <div class="carrot-item carrot-item--leaves"></div>
+                                          <div class="carrot-item--root"></div>
+                                       </div>
+                                       <div class="carrot-hole"></div>
+                                    </div>
+                                    <div class="carrot-container">
+                                       <div class="carrot">
+                                          <div class="carrot-item carrot-item--leaves"></div>
+                                          <div class="carrot-item--root"></div>
+                                       </div>
+                                       <div class="carrot-hole"></div>
+                                    </div>
+                                    <div class="carrot-container">
+                                       <div class="carrot">
+                                          <div class="carrot-item carrot-item--leaves"></div>
+                                          <div class="carrot-item--root"></div>
+                                       </div>
+                                       <div class="carrot-hole"></div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="cd-time" id="countdown-grid">
+                                 <div class="cd-unit"><span class="cd-num" id="days">00</span><span class="cd-lbl" id="days-lbl"><span hidden>день</span><span hidden>дня</span><span>дней</span></span></div>
+                                 <span class="cd-sep">:</span>
+                                 <div class="cd-unit"><span class="cd-num" id="hours">00</span><span class="cd-lbl" id="hours-lbl"><span hidden>час</span><span hidden>часа</span><span>часов</span></span></div>
+                                 <span class="cd-sep">:</span>
+                                 <div class="cd-unit"><span class="cd-num" id="minutes">00</span><span class="cd-lbl" id="minutes-lbl"><span hidden>минута</span><span hidden>минуты</span><span>минут</span></span></div>
+                                 <span class="cd-sep">:</span>
+                                 <div class="cd-unit"><span class="cd-num" id="seconds">00</span><span class="cd-lbl" id="seconds-lbl"><span hidden>секунда</span><span hidden>секунды</span><span>секунд</span></span></div>
+                              </div>
+                              <span class="carrot-hint" aria-hidden="true">Морковки любят, когда их тыкают почаще</span>
+                           </div>
+                           <div class="step-side">
+                              <div class="stage2-tour">Списки участников</div>
+                              <div class="step-side-links">
+                                 <a href="/results/2026-third-minsk-region/" class="ui-btn ui-btn--outline">Минская область</a>
+                                 <a href="/results/2026-third-grodno/" class="ui-btn ui-btn--outline">Гродненская область</a>
+                              </div>
+                           </div>
+                        </div>
                      </div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">11 класс</span>
-                        <a href="problems/second/2026/2026_second_11_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                        <a href="problems/second/2026/2026_second_11_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                        <a href="problems/second/2026/2026_second_11_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                  </li>
+                  <li class="step step-ii is-done">
+                     <span class="step-mark">II</span>
+                     <div class="step-body">
+                        <div class="step-head">
+                           <h2 class="announce-title">Второй этап Республиканской олимпиады по учебному предмету «Физика» 2026/2027 учебный год</h2>
+                           <span class="stage2-note">4–5 декабря 2026 года</span>
+                        </div>
+                        <div class="stage2-grid">
+                           <div class="stage2-block">
+                              <div class="stage2-tour">Теоретический тур</div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">9 класс</span>
+                                 <a href="problems/second/2026/2026_second_9_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                                 <a href="problems/second/2026/2026_second_9_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                                 <a href="problems/second/2026/2026_second_9_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                              </div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">10 класс</span>
+                                 <a href="problems/second/2026/2026_second_10_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                                 <a href="problems/second/2026/2026_second_10_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                                 <a href="problems/second/2026/2026_second_10_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                              </div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">11 класс</span>
+                                 <a href="problems/second/2026/2026_second_11_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                                 <a href="problems/second/2026/2026_second_11_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                                 <a href="problems/second/2026/2026_second_11_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Разбалловка</a>
+                              </div>
+                           </div>
+                           <div class="stage2-block">
+                              <div class="stage2-tour">Экспериментальный тур</div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">9 класс<span class="stage2-topic">«Световой конус»</span></span>
+                                 <a href="problems/second/2026/2026_second_9_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline stage2-sol">Решения</a>
+                              </div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">10 класс<span class="stage2-topic">«Мёртвый объём»</span></span>
+                                 <a href="problems/second/2026/2026_second_10_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                                 <a href="problems/second/2026/2026_second_10_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                                 <a href="problems/second/2026/2026_second_10_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
+                              </div>
+                              <div class="stage2-row">
+                                 <span class="stage2-grade">11 класс<span class="stage2-topic">«Рычаг»</span></span>
+                                 <a href="problems/second/2026/2026_second_11_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
+                                 <a href="problems/second/2026/2026_second_11_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
+                                 <a href="problems/second/2026/2026_second_11_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
+                              </div>
+                           </div>
+                        </div>
                      </div>
-                  </div>
-                  <div class="stage2-block">
-                     <div class="stage2-tour">Экспериментальный тур</div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">9 класс<span class="stage2-topic">«Световой конус»</span></span>
-                        <a href="problems/second/2026/2026_second_9_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline stage2-sol">Решения</a>
-                     </div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">10 класс<span class="stage2-topic">«Мёртвый объём»</span></span>
-                        <a href="problems/second/2026/2026_second_10_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                        <a href="problems/second/2026/2026_second_10_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                        <a href="problems/second/2026/2026_second_10_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
-                     </div>
-                     <div class="stage2-row">
-                        <span class="stage2-grade">11 класс<span class="stage2-topic">«Рычаг»</span></span>
-                        <a href="problems/second/2026/2026_second_11_exp_problems.pdf" target="_blank" class="ui-btn ui-btn--solid">Условия</a>
-                        <a href="problems/second/2026/2026_second_11_exp_solutions.pdf" target="_blank" class="ui-btn ui-btn--outline">Решения</a>
-                        <a href="problems/second/2026/2026_second_11_exp_marking.pdf" target="_blank" class="ui-btn ui-btn--outline">Схема оценивания</a>
-                     </div>
-                  </div>
-                  <div class="stage2-results">
-                     <div class="stage2-tour">Результаты</div>
-                     <a href="/results/2026-second-10/" class="ui-btn ui-btn--solid">10 класс</a>
-                     <span class="stage2-note">только г. Гродно, первые 13 мест</span>
-                  </div>
-               </div>
+                  </li>
+               </ol>
             </div>
          </article>
       </div>
@@ -3374,40 +3634,354 @@
 </footer>
 
    <script>
-      // Countdown Timer
-      function updateCountdown() {
-         if (!document.getElementById('days')) return;
-         // Set target date: March 24, 10:00 AM (current year or next year if already passed)
-         const now = new Date();
-         let targetDate = new Date(now.getFullYear(), 2, 24, 10, 0, 0); // March 24, 10 AM
-         
-         // If the date has already passed this year, set it for next year
-         if (targetDate < now) {
-            targetDate = new Date(now.getFullYear() + 1, 2, 24, 10, 0, 0);
-         }
-         
-         const timeLeft = targetDate - now;
-         
-         if (timeLeft <= 0) {
-            document.getElementById('countdown-container').innerHTML = 
-               '<div class="countdown-title">Олимпиада началась!</div>';
-            return;
-         }
-         
-         const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-         const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-         const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-         const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-         
-         document.getElementById('days').textContent = String(days).padStart(2, '0');
-         document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-         document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-         document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      // Countdown Timer. Every moment is written with the Minsk offset (+03:00,
+      // Belarus has no daylight saving time), so the count is the same in any
+      // visitor's timezone.
+      var CD_THEORY = Date.parse('2027-01-12T09:00:00+03:00'); // теоретический тур
+      var CD_EXP    = Date.parse('2027-01-13T09:00:00+03:00'); // экспериментальный тур
+      var cdTimer = null;
+      function cdPad(n) { return (n < 10 ? '0' : '') + n; }
+      // Russian plural: 1 день, 2 дня, 5 дней (11-14 always дней); the label holds all three forms
+      function cdForm(n) {
+         if (n % 100 > 10 && n % 100 < 15) return 2;
+         return [2, 0, 1, 1, 1, 2, 2, 2, 2, 2][n % 10];
       }
-      
-      // Update countdown every second
+      function cdSet(id, n) {
+         document.getElementById(id).textContent = cdPad(n);
+         var f = document.getElementById(id + '-lbl').children, k = cdForm(n);
+         for (var i = 0; i < f.length; i++) f[i].hidden = i !== k;
+      }
+      function updateCountdown() {
+         var box = document.getElementById('countdown-container');
+         if (!box) return;
+         var now = Date.now();
+         var stage = now < CD_THEORY ? 'theory' : (now < CD_EXP ? 'exp' : 'wait');
+         var titles = box.querySelectorAll('[data-cd-title]');
+         for (var i = 0; i < titles.length; i++) {
+            titles[i].hidden = titles[i].getAttribute('data-cd-title') !== stage;
+         }
+         var grid = document.getElementById('countdown-grid');
+         if (stage === 'wait') { grid.hidden = true; return; }
+         grid.hidden = false;
+         var left = Math.max(0, Math.floor(((stage === 'theory' ? CD_THEORY : CD_EXP) - now) / 1000));
+         cdSet('days', Math.floor(left / 86400));
+         cdSet('hours', Math.floor(left % 86400 / 3600));
+         cdSet('minutes', Math.floor(left % 3600 / 60));
+         cdSet('seconds', left % 60);
+      }
+      // Put the carrots and the blinking colons on whole clock seconds, the moments the seconds digit changes.
+      function cdSyncAnimations() {
+         var clock = document.querySelector('.cd-clock');
+         if (!clock || !document.getAnimations || !document.timeline) return;
+         var lastSecond = document.timeline.currentTime - (Date.now() % 1000);
+         document.getAnimations().forEach(function (a) {
+            var el = a.effect && a.effect.target;
+            if (el && clock.contains(el)) a.startTime = lastSecond;
+         });
+      }
+      // Carrots as characters. Every move starts on the whole-second beat (with the seconds digit and the
+      // colons) and uses the pen's curves: pop 0.66 s, drop 0.24 s; plus hop, half peek, and leaf gestures
+      // (lean = look at someone, wiggle = laugh, perk = surprise, droop = sleepy).
+      // Each carrot has a personality tied to its unit: days sleepy and wise, hours playful, minutes curious,
+      // seconds restless and jumpy. Energy falls while up and recovers while down; tired carrots go home,
+      // rested ones start games; carrots that played recently are picked less. Bystanders look at whoever acts.
+      // They notice their own digit changing, all jump at :00, look at the mouse, and react when clicked.
+      // Easter egg: poke the clock 5 times quickly, or scroll up and down a lot, and for 45 s the carrots are
+      // A. I. Slobodyanyuk's books instead (each book that hides comes back as the next one).
+      // Hints, quiet on purpose: a tooltip on the carrots, a book peeking out at the 3rd quick poke, and about
+      // once every two or three minutes a single book peeks out of an empty hole for under a second.
+      var cdCarrots = (function () {
+         var box = document.querySelector('.cd-clock .carrots-box');
+         if (!box || !Element.prototype.animate) return null;
+         if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+         box.classList.add('carrots-js');
+         var C = Array.prototype.slice.call(box.querySelectorAll('.carrot')), N = C.length;
+         var LEAVES = C.map(function (c) { return c.querySelector('.carrot-item--leaves'); }), L = LEAVES.slice();
+         var BOOKS = ['mechanics', 'molecular', 'electro', 'very_long_problems', 'experimental_physics'].map(function (b) { return '/img/carrot-books/' + b + '.jpg'; });
+         var bookMode = false, bookImgs = null, bookOf = [], bookNext = 0, bookUntil = 0, wantBooks = false, wantCarrots = false;
+         var P = [  // initiative, shyness (flinch), curiosity, restlessness (energy use), favourite games
+            { init: 0.25, shy: 0.1, cur: 0.3, use: 0.6, likes: ['nap', 'talk', 'echo', 'telephone'] },
+            { init: 0.6,  shy: 0.2, cur: 0.4, use: 1.0, likes: ['dance', 'catch', 'telephone', 'echo'] },
+            { init: 0.7,  shy: 0.1, cur: 0.9, use: 1.0, likes: ['curious', 'hideseek', 'talk', 'surprise'] },
+            { init: 0.9,  shy: 0.8, cur: 0.5, use: 1.6, likes: ['catch', 'surprise', 'wave', 'dance'] }
+         ];
+         var up = C.map(function () { return false; }), deg = C.map(function () { return 0; });
+         var energy = C.map(function () { return 0.6 + Math.random() * 0.4; }), lastPlayed = C.map(function () { return -99; });
+         var t = 0, actors = [], queue = [], lastGame = '', pointer = null, poke = -1, prev = {};
+         function px(v) { return v + 'px'; }
+         function act(i) { if (actors.indexOf(i) < 0) actors.push(i); lastPlayed[i] = t; }
+         function pop(i) {
+            act(i); if (up[i]) return hop(i);
+            up[i] = true; C[i].style.top = px(-24);
+            C[i].animate([{ top: px(20) }, { top: px(-30), offset: 0.727 }, { top: px(-24), offset: 0.818 },
+                          { top: px(-27), offset: 0.909 }, { top: px(-24) }], { duration: 660 });
+         }
+         function drop(i) {
+            if (!up[i]) return; act(i);
+            up[i] = false; lean(i, 0); C[i].style.top = px(20);
+            C[i].animate([{ top: px(-24) }, { top: px(20) }], { duration: 240 });
+            if (bookMode) setTimeout(function () { nextBook(i); }, 260);  // it comes back as another book
+         }
+         function nextBook(i) {
+            if (!bookMode || up[i]) return;
+            for (var n = 0; n < BOOKS.length; n++) {
+               var b = (bookNext + n) % BOOKS.length;
+               if (bookOf.indexOf(b) < 0) { bookOf[i] = b; bookImgs[i].src = BOOKS[b]; bookNext = b + 1; return; }
+            }
+         }
+         function makeBooks() {
+            if (!bookImgs) bookImgs = C.map(function (c) {
+               var im = document.createElement('img'); im.className = 'book'; im.alt = ''; im.decoding = 'async'; c.appendChild(im); return im; });
+         }
+         function bookPeek() {  // a hint: one book looks out of an empty hole and hides again within the beat
+            var free = C.map(function (_, k) { return k; }).filter(function (k) { return !up[k]; });
+            if (!free.length) return;
+            var i = free[rnd(free.length)]; makeBooks();
+            bookImgs[i].src = BOOKS[rnd(BOOKS.length)]; C[i].classList.add('book-peek'); act(i);
+            var a = C[i].animate([{ top: px(20) }, { top: px(-8), offset: 0.3 }, { top: px(-5), offset: 0.45 },
+                                  { top: px(-8), offset: 0.6 }, { top: px(20) }], { duration: 900 });
+            a.onfinish = function () { C[i].classList.remove('book-peek'); };
+         }
+         function setBooks(on) {  // swap carrots and books while every head is reset to upright
+            if (on) makeBooks();
+            for (var k = 0; k < N; k++) { L[k].style.transform = ''; deg[k] = 0; }
+            bookMode = on; box.classList.toggle('books-mode', on);
+            L = on ? bookImgs.slice() : LEAVES.slice();
+            if (on) { bookOf = []; for (var k2 = 0; k2 < N; k2++) { bookOf[k2] = k2; bookImgs[k2].src = BOOKS[k2]; } bookNext = N; bookUntil = t + 45; }
+         }
+         function hop(i, big) {
+            act(i); if (!up[i]) return pop(i);
+            var h = big ? -34 : -30;
+            C[i].animate([{ top: px(-24) }, { top: px(h), offset: 0.4 }, { top: px(-24), offset: 0.75 },
+                          { top: px(-26), offset: 0.87 }, { top: px(-24) }], { duration: big ? 560 : 450 });
+         }
+         function peek(i) {
+            act(i); if (up[i]) return hop(i);
+            C[i].animate([{ top: px(20) }, { top: px(4), offset: 0.3 }, { top: px(7), offset: 0.45 },
+                          { top: px(4), offset: 0.6 }, { top: px(20) }], { duration: 900 });
+         }
+         function tf(d, sy) { return (bookMode ? '' : 'translate(100%, 0) ') + 'rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : ''); }
+         function lean(i, d, slow) {  // d in degrees: negative looks left, positive looks right
+            if (deg[i] === d) return;
+            var from = tf(deg[i]); deg[i] = d; L[i].style.transform = tf(d);
+            L[i].animate([{ transform: from }, { transform: tf(d) }], { duration: slow ? 900 : 300, easing: 'ease-out' });
+         }
+         function look(i, j) { if (up[i] && i !== j) lean(i, j > i ? 18 : -18); }
+         function wiggle(i) {
+            if (!up[i]) return; act(i); var d = deg[i];
+            L[i].animate([{ transform: tf(d) }, { transform: tf(d - 14) }, { transform: tf(d + 14) }, { transform: tf(d - 9) },
+                          { transform: tf(d + 9) }, { transform: tf(d) }], { duration: 700 });
+         }
+         function perk(i) {
+            if (!up[i]) return; var d = deg[i];
+            L[i].animate([{ transform: tf(d) }, { transform: tf(d, 1.35), offset: 0.3 }, { transform: tf(d) }], { duration: 500 });
+         }
+         function rnd(n) { return Math.floor(Math.random() * n); }
+         function ok(i) { return i >= 0 && i < N; }
+         function side(i, j) { return j > i ? 1 : -1; }
+         function others(keep) { return function () { for (var k = 0; k < N; k++) if (keep.indexOf(k) < 0) drop(k); }; }
+         function nbrs(c) { return [c - 1, c + 1].filter(ok); }
+         function pick(ws) { var s = ws.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * s;
+            for (var k = 0; k < ws.length; k++) { r -= ws[k]; if (r <= 0) return k; } return ws.length - 1; }
+
+         var games = {
+            catch: function (h) {
+               var d = h === 0 ? 1 : (h === N - 1 ? -1 : (rnd(2) ? 1 : -1)), s = [];
+               s.push(function () { others([h])(); pop(h); lean(h, 18 * d); });
+               for (var n = 0, M = 5 + rnd(5); n < M; n++) s.push(function () {
+                  var nx = h + d; if (!ok(nx)) { d = -d; nx = h + d; }
+                  drop(h); pop(nx); h = nx; lean(h, 18 * (ok(h + d) ? d : -d));
+               });
+               s.push(function () { wiggle(h); });
+               return s;
+            },
+            echo: function (c) {
+               var nb = nbrs(c);
+               return [function () { others([c])(); pop(c); },
+                       function () { nb.forEach(function (k) { pop(k); look(k, c); }); },
+                       function () { [c].concat(nb).forEach(function (k) { hop(k); }); },
+                       function () { nb.forEach(wiggle); hop(c); },
+                       function () { nb.forEach(drop); },
+                       function () { drop(c); }];
+            },
+            curious: function (c) {
+               var nb = nbrs(c);
+               return [function () { drop(c); var w = nb.filter(function (k) { return !up[k]; });
+                          w.length ? pop(w[rnd(w.length)]) : hop(nb[rnd(nb.length)]); },
+                       function () { peek(c); nb.forEach(function (k) { look(k, c); }); },
+                       function () { peek(c); },
+                       function () { pop(c); perk(c); },
+                       function () { nb.forEach(function (k) { up[k] ? hop(k) : pop(k); look(k, c); }); },
+                       function () { lean(c, nb.length > 1 ? (rnd(2) ? 18 : -18) : 18 * side(c, nb[0])); hop(c); }];
+            },
+            talk: function (i) {
+               var j = ok(i + 1) ? i + 1 : i - 1, s = [];
+               s.push(function () { others([i, j])(); pop(i); look(i, j); });
+               s.push(function () { pop(j); look(j, i); });
+               for (var n = 0, M = 3 + rnd(4); n < M; n++) s.push(n % 2 ? function () { hop(j); } : function () { hop(i); });
+               s.push(function () { wiggle(i); wiggle(j); });
+               s.push(function () { drop(rnd(2) ? i : j); });
+               return s;
+            },
+            wave: function () {
+               var o = C.map(function (_, k) { return k; }); if (rnd(2)) o.reverse();
+               var s = [function () { others([o[0]])(); pop(o[0]); }];
+               o.slice(1).forEach(function (k) { s.push(function () { pop(k); }); });
+               o.forEach(function (k) { s.push(function () { drop(k); }); });
+               return s;
+            },
+            hideseek: function (sk) {  // seeker turns; hiders peek behind its back; one gets caught
+               var behind = function () { return deg[sk] < 0 ? sk + 1 : sk - 1; };
+               var front = function () { return deg[sk] < 0 ? sk - 1 : sk + 1; };
+               return [function () { others([sk])(); pop(sk); lean(sk, ok(sk - 1) ? -18 : 18); },
+                       function () { var b = behind(); ok(b) ? peek(b) : lean(sk, -deg[sk]); },
+                       function () { lean(sk, -deg[sk] || 18); },
+                       function () { var b = behind(); ok(b) ? peek(b) : hop(sk); },
+                       function () { lean(sk, -deg[sk] || 18); var f = front(); if (ok(f)) peek(f); },
+                       function () { var f = front(); if (ok(f)) { pop(f); perk(f); hop(sk, true); } else hop(sk); },
+                       function () { var f = front(); wiggle(sk); if (ok(f)) wiggle(f); },
+                       function () { var f = front(); drop(sk); if (ok(f)) look(f, sk); }];
+            },
+            surprise: function (k) {  // k sneaks up next to t, who is looking away
+               var t2 = ok(k + 1) ? k + 1 : k - 1;
+               return [function () { others([t2])(); pop(t2); lean(t2, -18 * side(t2, k)); },
+                       function () { peek(k); },
+                       function () { pop(k); look(k, t2); hop(t2, true); perk(t2); },
+                       function () { drop(t2); },
+                       function () { wiggle(k); },
+                       function () { peek(t2); look(k, t2); }];
+            },
+            telephone: function (a) {  // a message passes along the line
+               var o = C.map(function (_, k) { return k; }); if (a > N / 2 - 0.5) o.reverse();
+               var s = [function () { others([o[0]])(); pop(o[0]); look(o[0], o[1]); }];
+               o.slice(1).forEach(function (k, n) {
+                  s.push(function () { pop(k); var nx = o[n + 2]; ok(nx) ? look(k, nx) : (hop(k, true), perk(k)); });
+               });
+               s.push(function () { o.forEach(function (k) { lean(k, 0); wiggle(k); }); });
+               s.push(function () { o.slice(0, 2).forEach(drop); });
+               s.push(function () { o.slice(2).forEach(drop); });
+               return s;
+            },
+            dance: function () {
+               return [function () { for (var k = 0; k < N; k++) pop(k); },
+                       function () { for (var k = 0; k < N; k++) lean(k, -16); },
+                       function () { for (var k = 0; k < N; k++) lean(k, 16); },
+                       function () { for (var k = 0; k < N; k++) lean(k, -16); },
+                       function () { for (var k = 0; k < N; k++) { lean(k, 0); hop(k); } },
+                       function () { for (var k = 0; k < N; k++) wiggle(k); },
+                       function () { drop(0); drop(2); },
+                       function () { drop(1); drop(3); }];
+            },
+            nap: function (z) {  // z gets sleepy, a neighbour wakes it
+               var w = nbrs(z)[rnd(nbrs(z).length)];
+               return [function () { others([z])(); pop(z); },
+                       function () { lean(z, 34, true); act(z); },
+                       function () { lean(z, 42, true); for (var k = 0; k < N; k++) look(k, z); act(z); },
+                       function () { pop(w); look(w, z); },
+                       function () { hop(w); },
+                       function () { lean(z, 0); hop(z, true); perk(z); },
+                       function () { wiggle(w); look(z, w); },
+                       function () { drop(z); drop(w); }];
+            }
+         };
+
+         function chooseGame() {  // who starts: initiative x energy, less if they just played
+            var who = pick(C.map(function (_, k) { return P[k].init * (0.2 + energy[k]) * (t - lastPlayed[k] > 6 ? 1.5 : 0.6); }));
+            var likes = P[who].likes.filter(function (g) { return g !== lastGame; });
+            if (energy.reduce(function (a, b) { return a + b; }, 0) < 1.4) likes = ['nap', 'talk'].filter(function (g) { return g !== lastGame; });
+            var g = Math.random() < 0.75 ? likes[rnd(likes.length)] : Object.keys(games)[rnd(Object.keys(games).length)];
+            if (g === lastGame) g = likes[0];
+            lastGame = g; queue = games[g](who);
+         }
+         function react(i) { // something happened to i: it pops (or hops), the others turn to look
+            return [function () { lean(i, 0); up[i] ? hop(i, true) : pop(i); perk(i); },
+                    function () { nbrs(i).forEach(function (k) { up[k] ? wiggle(k) : peek(k); look(k, i); }); }];
+         }
+         function onPointer() {  // the mouse is near: up carrots look at it, the curious one comes out, the jumpy one ducks
+            if (!pointer) return false;
+            var r = box.getBoundingClientRect();
+            if (pointer.x < r.left - 140 || pointer.x > r.right + 140 || pointer.y < r.top - 120 || pointer.y > r.bottom + 120) return false;
+            var near = 0, best = 1e9;
+            C.forEach(function (c, k) { var cr = c.getBoundingClientRect(), dx = Math.abs(cr.left + 17 - pointer.x); if (dx < best) { best = dx; near = k; } });
+            C.forEach(function (c, k) { if (up[k]) { var cr = c.getBoundingClientRect(); lean(k, pointer.x > cr.left + 30 ? 18 : (pointer.x < cr.left + 5 ? -18 : 0)); } });
+            if (up[near] && P[near].shy > 0.5 && best < 40) { drop(near); return true; }
+            var cu = C.map(function (_, k) { return P[k].cur; }).indexOf(Math.max.apply(null, P.map(function (p) { return p.cur; })));
+            if (!up[cu] && Math.random() < 0.5) { pop(cu); perk(cu); return true; }
+            return false;
+         }
+         document.addEventListener('pointermove', function (e) { pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
+         document.addEventListener('pointerleave', function () { pointer = null; });
+         box.addEventListener('click', function (e) {
+            var best = 1e9; C.forEach(function (c, k) { var cr = c.getBoundingClientRect(), dx = Math.abs(cr.left + 17 - e.clientX); if (dx < best) { best = dx; poke = k; } });
+         });
+         // the easter egg triggers: many quick pokes on the clock, or scrolling back and forth a lot
+         var pokes = [], turns = [], lastY = window.scrollY, lastDir = 0;
+         function egg() { if (!bookMode) wantBooks = true; }
+         function recent(a, ms) { var now = Date.now(); while (a.length && now - a[0] > ms) a.shift(); return a.length; }
+         var teaser = false, bornAt = Date.now(), hint = document.querySelector('.carrot-hint'), hintTimer = 0;
+         function showHint(on) {
+            if (!hint) return; clearTimeout(hintTimer); hint.classList.toggle('on', on);
+            if (on) hintTimer = setTimeout(function () { hint.classList.remove('on'); }, 4000);
+         }
+         box.closest('.cd-clock').addEventListener('click', function () {
+            pokes.push(Date.now()); var n = recent(pokes, 2500);
+            if (n >= 5) { pokes = []; egg(); showHint(false); } else { if (n === 3 && !bookMode) teaser = true; showHint(!bookMode); }
+         });
+         window.addEventListener('scroll', function () {
+            var y = window.scrollY, d = y > lastY ? 1 : (y < lastY ? -1 : 0);
+            if (d && lastDir && d !== lastDir) { turns.push(Date.now()); if (recent(turns, 4000) >= 6) { turns = []; egg(); } }
+            if (d) lastDir = d; lastY = y;
+         }, { passive: true });
+         box.style.cursor = 'pointer';
+
+         return {
+            beat: function (now) {  // now: {s, m, h, d} as shown on the clock
+               t++; actors = [];
+               for (var k = 0; k < N; k++) energy[k] = Math.max(0, Math.min(1, energy[k] + (up[k] ? -0.035 * P[k].use : 0.03)));
+               var special = null;
+               if (wantBooks) {  // books arrive on the beat, all at once
+                  wantBooks = false; poke = -1; queue = [];
+                  special = [function () { setBooks(true); for (var k = 0; k < N; k++) { up[k] ? hop(k, true) : pop(k); perk(k); } },
+                             function () { for (var k = 0; k < N; k++) wiggle(k); }];
+               } else if (bookMode && t >= bookUntil && !wantCarrots) {  // time is up: books hide, carrots come back
+                  wantCarrots = true; queue = [];
+                  special = [function () { for (var k = 0; k < N; k++) drop(k); },
+                             function () { setBooks(false); wantCarrots = false; for (var k = 0; k < N; k++) pop(k); }];
+               } else if (teaser) { teaser = false; special = [function () { bookPeek(); if (poke >= 0) { look(poke, poke); } }]; poke = -1;
+               } else if (poke >= 0) { special = react(poke); poke = -1; }
+               else if (!bookMode && Date.now() - bornAt > 20000 && Math.random() < 1 / 150) bookPeek();  // the rare glimpse
+               else if (now.s === '00') special = [function () { for (var k = 0; k < N; k++) { lean(k, 0); up[k] ? hop(k, true) : pop(k); } }];
+               else if (prev.d && now.d !== prev.d) special = [function () { pop(0); hop(0, true); perk(0); for (var k = 1; k < N; k++) look(k, 0); },
+                                                              function () { for (var k = 1; k < N; k++) up[k] ? wiggle(k) : pop(k); }];
+               else if (prev.h && now.h !== prev.h) special = react(1);
+               else if (prev.m && now.m !== prev.m) special = react(2);
+               prev = now;
+               if (special) { queue = special.concat(queue); }
+               else if (onPointer()) { prev = now; return; }
+               // a tired carrot that is not in the middle of something goes home
+               var tired = energy.findIndex(function (e, k) { return up[k] && e < 0.08; });
+               if (tired >= 0 && !special && Math.random() < 0.5) { drop(tired); queue = []; return; }
+               if (!queue.length) chooseGame();
+               queue.shift()();
+               // bystanders look at whoever acted
+               if (actors.length) for (var k2 = 0; k2 < N; k2++) if (up[k2] && actors.indexOf(k2) < 0) {
+                  var a = actors.reduce(function (b, x) { return Math.abs(x - k2) < Math.abs(b - k2) ? x : b; }, actors[0]);
+                  look(k2, a);
+               }
+            }
+         };
+      })();
+      function cdBeat() {
+         updateCountdown();
+         if (cdCarrots) cdCarrots.beat({ s: document.getElementById('seconds').textContent, m: document.getElementById('minutes').textContent,
+                                         h: document.getElementById('hours').textContent, d: document.getElementById('days').textContent });
+      }
       updateCountdown();
-      setInterval(updateCountdown, 1000);
+      cdSyncAnimations();
+      setTimeout(function () {
+         cdBeat();
+         cdTimer = setInterval(cdBeat, 1000);
+      }, 1000 - (Date.now() % 1000) + 5);
       
       // Christmas Snowflakes - DISABLED
       /*
