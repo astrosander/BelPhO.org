@@ -450,6 +450,7 @@
       .carrots { position: relative; display: flex; }
       .carrots .carrot {
          position: absolute;
+         width: 35px;  /* the hole's width, so the leaves can be centred on the carrot */
          top: 20px;
          animation: growing-carrot 4s linear 0s infinite;
       }
@@ -477,7 +478,7 @@
          border-radius: 200% 20%;
          height: 30px;
          position: relative;
-         transform: translate(100%, 0);
+         transform: translate(-50%, 0);  /* the pen: translate(100%, 0), which put the tuft right of centre */
          left: 50%;
          width: 10px;
          z-index: 100;
@@ -3766,7 +3767,7 @@
          }
          function tf(d, sy) {
             if (bookMode) return 'rotate(' + (d * 0.4) + 'deg)' + (sy ? ' scale(' + (1 + (sy - 1) * 0.3) + ')' : '');
-            return 'translate(100%, 0) rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : '');
+            return 'translate(-50%, 0) rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : '');
          }
          function lean(i, d, slow) {  // d in degrees: negative looks left, positive looks right
             if (deg[i] === d) return;
