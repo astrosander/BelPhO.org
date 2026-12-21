@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
    <meta charset="UTF-8">
-<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=332ae9bc"></script>
+<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=79776542"></script>
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>BelPhO - Белорусские физические олимпиады</title>
    <meta name="keywords" content="belarusian physics olympiad, белорусские, беларусские, физические, олимпиады, belpho, BelPhO">
@@ -1459,9 +1459,9 @@
                         <!-- countdown, times in Minsk time (UTC+3) -->
                         <div class="cd-row" id="countdown-container">
                            <div class="cd-head">
-                           <h2 class="announce-title" data-cd-title="theory">До начала теоретического тура осталось</h2>
-                                                <h2 class="announce-title" data-cd-title="exp" hidden>До начала экспериментального тура осталось</h2>
-                                                <h2 class="announce-title" data-cd-title="wait" hidden>Ожидаем результатов</h2>
+                           <h2 class="announce-title" data-cd-title="theory">До начала теоретического тура III этапа осталось</h2>
+                                                <h2 class="announce-title" data-cd-title="exp" hidden>До начала экспериментального тура III этапа осталось</h2>
+                                                <h2 class="announce-title" data-cd-title="wait" hidden>Ожидаем результатов III этапа</h2>
                               <span class="stage2-note">11–14 января 2027 года</span>
                            </div>
                            <div class="cd-clock">
@@ -1510,7 +1510,7 @@
                                  <span class="cd-sep">:</span>
                                  <div class="cd-unit"><span class="cd-num" id="seconds">00</span><span class="cd-lbl" id="seconds-lbl"><span hidden>секунда</span><span hidden>секунды</span><span>секунд</span></span></div>
                               </div>
-                              <span class="carrot-hint" aria-hidden="true">Морковки любят, когда их тыкают почаще</span>
+                              <span class="carrot-hint" aria-hidden="true"><span data-h="1">Морковки любят, когда их тыкают почаще</span><span data-h="2" hidden>Ещё чуть-чуть… осталось одно касание</span><span data-h="found" hidden>Вы нашли книги А. И. Слободянюка</span></span>
                            </div>
                            <div class="step-side">
                               <div class="stage2-tour">Списки участников</div>
@@ -3692,9 +3692,9 @@
       // seconds restless and jumpy. Energy falls while up and recovers while down; tired carrots go home,
       // rested ones start games; carrots that played recently are picked less. Bystanders look at whoever acts.
       // They notice their own digit changing, all jump at :00, look at the mouse, and react when clicked.
-      // Easter egg: poke the clock 5 times quickly, or scroll up and down a lot, and for 45 s the carrots are
+      // Easter egg: tap the clock 3 times quickly, or scroll up and down a few times, and for 45 s the carrots are
       // A. I. Slobodyanyuk's books instead (each book that hides comes back as the next one).
-      // Hints, quiet on purpose: a tooltip on the carrots, a book peeking out at the 3rd quick poke, and about
+      // Hints, quiet on purpose: a tooltip on the carrots, a book peeking out at the 2nd quick tap, and about
       // once every two or three minutes a single book peeks out of an empty hole for under a second.
       var cdCarrots = (function () {
          var box = document.querySelector('.cd-clock .carrots-box');
@@ -3719,8 +3719,9 @@
          function pop(i) {
             act(i); if (up[i]) return hop(i);
             up[i] = true; C[i].style.top = px(-24);
-            C[i].animate([{ top: px(20) }, { top: px(-30), offset: 0.727 }, { top: px(-24), offset: 0.818 },
-                          { top: px(-27), offset: 0.909 }, { top: px(-24) }], { duration: 660 });
+            var o = jit(-30, 2), b = jit(-27, 1);  // a different overshoot each time
+            C[i].animate([{ top: px(20) }, { top: px(o), offset: 0.727 }, { top: px(-24), offset: 0.818 },
+                          { top: px(b), offset: 0.909 }, { top: px(-24) }], { duration: Math.round(jit(660, 60)) });
          }
          function drop(i) {
             if (!up[i]) return; act(i);
@@ -3757,14 +3758,15 @@
          }
          function hop(i, big) {
             act(i); if (!up[i]) return pop(i);
-            var h = big ? -34 : -30;
-            C[i].animate([{ top: px(-24) }, { top: px(h), offset: 0.4 }, { top: px(-24), offset: 0.75 },
-                          { top: px(-26), offset: 0.87 }, { top: px(-24) }], { duration: big ? 560 : 450 });
+            var h = big ? jit(-34, 1.5) : jit(-29.5, 2);
+            C[i].animate([{ top: px(-24) }, { top: px(h), offset: jit(0.4, 0.06) }, { top: px(-24), offset: 0.75 },
+                          { top: px(jit(-26, 1)), offset: 0.87 }, { top: px(-24) }], { duration: Math.round(big ? jit(560, 50) : jit(450, 60)) });
          }
          function peek(i) {
             act(i); if (up[i]) return hop(i);
-            C[i].animate([{ top: px(20) }, { top: px(4), offset: 0.3 }, { top: px(7), offset: 0.45 },
-                          { top: px(4), offset: 0.6 }, { top: px(20) }], { duration: 900 });
+            var hgt = jit(5, 3);  // sometimes only the leaf tips, sometimes more
+            C[i].animate([{ top: px(20) }, { top: px(hgt), offset: 0.3 }, { top: px(hgt + 3), offset: 0.45 },
+                          { top: px(hgt), offset: 0.6 }, { top: px(20) }], { duration: Math.round(jit(880, 60)) });
          }
          function tf(d, sy) {
             if (bookMode) return 'rotate(' + (d * 0.4) + 'deg)' + (sy ? ' scale(' + (1 + (sy - 1) * 0.3) + ')' : '');
@@ -3786,6 +3788,7 @@
             L[i].animate([{ transform: tf(d) }, { transform: tf(d, 1.35), offset: 0.3 }, { transform: tf(d) }], { duration: 500 });
          }
          function rnd(n) { return Math.floor(Math.random() * n); }
+         function jit(v, d) { return v + (Math.random() * 2 - 1) * d; }
          function ok(i) { return i >= 0 && i < N; }
          function side(i, j) { return j > i ? 1 : -1; }
          function others(keep) { return function () { for (var k = 0; k < N; k++) if (keep.indexOf(k) < 0) drop(k); }; }
@@ -3797,7 +3800,7 @@
             catch: function (h) {
                var d = h === 0 ? 1 : (h === N - 1 ? -1 : (rnd(2) ? 1 : -1)), s = [];
                s.push(function () { others([h])(); pop(h); lean(h, 18 * d); });
-               for (var n = 0, M = 5 + rnd(5); n < M; n++) s.push(function () {
+               for (var n = 0, M = 3 + rnd(7); n < M; n++) s.push(function () {
                   var nx = h + d; if (!ok(nx)) { d = -d; nx = h + d; }
                   drop(h); pop(nx); h = nx; lean(h, 18 * (ok(h + d) ? d : -d));
                });
@@ -3832,8 +3835,9 @@
                s.push(function () { drop(rnd(2) ? i : j); });
                return s;
             },
-            wave: function () {
-               var o = C.map(function (_, k) { return k; }); if (rnd(2)) o.reverse();
+            wave: function () {  // in a random order each time
+               var o = C.map(function (_, k) { return k; });
+               for (var q = o.length - 1; q > 0; q--) { var r = rnd(q + 1), tmp = o[q]; o[q] = o[r]; o[r] = tmp; }
                var s = [function () { others([o[0]])(); pop(o[0]); }];
                o.slice(1).forEach(function (k) { s.push(function () { pop(k); }); });
                o.forEach(function (k) { s.push(function () { drop(k); }); });
@@ -3871,15 +3875,24 @@
                s.push(function () { o.slice(2).forEach(drop); });
                return s;
             },
-            dance: function () {
-               return [function () { for (var k = 0; k < N; k++) pop(k); },
-                       function () { for (var k = 0; k < N; k++) lean(k, -16); },
-                       function () { for (var k = 0; k < N; k++) lean(k, 16); },
-                       function () { for (var k = 0; k < N; k++) lean(k, -16); },
-                       function () { for (var k = 0; k < N; k++) { lean(k, 0); hop(k); } },
-                       function () { for (var k = 0; k < N; k++) wiggle(k); },
-                       function () { drop(0); drop(2); },
-                       function () { drop(1); drop(3); }];
+            dance: function () {  // a different routine every time: sways, hops, wiggles, a mirror move
+               var moves = [
+                  function () { var d = rnd(2) ? 16 : -16; for (var k = 0; k < N; k++) lean(k, d); },
+                  function () { for (var k = 0; k < N; k++) lean(k, k % 2 ? 16 : -16); },
+                  function () { for (var k = 0; k < N; k++) lean(k, k < N / 2 ? 16 : -16); },
+                  function () { for (var k = 0; k < N; k++) { lean(k, 0); hop(k); } },
+                  function () { for (var k = 0; k < N; k++) wiggle(k); },
+                  function () { var a = rnd(2); for (var k = a; k < N; k += 2) hop(k); }
+               ], s = [function () { for (var k = 0; k < N; k++) pop(k); }], last = -1;
+               for (var n = 0, M = 4 + rnd(4); n < M; n++) { var m; do { m = rnd(moves.length); } while (m === last); last = m; s.push(moves[m]); }
+               s.push(function () { var a = rnd(2); drop(a); drop(a + 2); });
+               s.push(function () { for (var k = 0; k < N; k++) drop(k); });
+               return s;
+            },
+            improv: function (who) {  // a few seconds of each one's own business, in character
+               var s = [];
+               for (var n = 0, M = 1 + rnd(3); n < M; n++) s.push(function () { solo(pick(C.map(function (_, k) { return P[k].init * (0.3 + energy[k]); }))); });
+               return s;
             },
             nap: function (z) {  // z gets sleepy, a neighbour wakes it
                var w = nbrs(z)[rnd(nbrs(z).length)];
@@ -3894,12 +3907,23 @@
             }
          };
 
+         function solo(k) {
+            var opts = up[k] ? [function () { hop(k); }, function () { wiggle(k); }, function () { look(k, rnd(N)); }, function () { drop(k); }, function () { lean(k, 0); hop(k, Math.random() < 0.3); }]
+                             : [function () { peek(k); }, function () { pop(k); }, function () { pop(k); perk(k); }];
+            if (P[k].shy > 0.5 && up[k]) opts.push(function () { drop(k); });
+            if (P[k].cur > 0.6 && !up[k]) opts.push(function () { peek(k); });
+            opts[rnd(opts.length)]();
+         }
+         var recentGames = [];
          function chooseGame() {  // who starts: initiative x energy, less if they just played
             var who = pick(C.map(function (_, k) { return P[k].init * (0.2 + energy[k]) * (t - lastPlayed[k] > 6 ? 1.5 : 0.6); }));
-            var likes = P[who].likes.filter(function (g) { return g !== lastGame; });
-            if (energy.reduce(function (a, b) { return a + b; }, 0) < 1.4) likes = ['nap', 'talk'].filter(function (g) { return g !== lastGame; });
-            var g = Math.random() < 0.75 ? likes[rnd(likes.length)] : Object.keys(games)[rnd(Object.keys(games).length)];
-            if (g === lastGame) g = likes[0];
+            // between games, often a little improvisation first
+            if (lastGame !== 'improv' && Math.random() < 0.55) { lastGame = 'improv'; queue = games.improv(who); return; }
+            var all = Object.keys(games).filter(function (g) { return g !== 'improv' && recentGames.indexOf(g) < 0; });
+            var likes = P[who].likes.filter(function (g) { return all.indexOf(g) >= 0; });
+            if (energy.reduce(function (a, b) { return a + b; }, 0) < 1.4) likes = ['nap', 'talk'].filter(function (g) { return all.indexOf(g) >= 0; });
+            var g = likes.length && Math.random() < 0.6 ? likes[rnd(likes.length)] : all[rnd(all.length)];
+            recentGames.push(g); if (recentGames.length > 3) recentGames.shift();  // no game again until three others have played
             lastGame = g; queue = games[g](who);
          }
          function react(i) { // something happened to i: it pops (or hops), the others turn to look
@@ -3925,20 +3949,23 @@
          });
          // the easter egg triggers: many quick pokes on the clock, or scrolling back and forth a lot
          var pokes = [], turns = [], lastY = window.scrollY, lastDir = 0;
-         function egg() { if (!bookMode) wantBooks = true; }
+         function egg() { if (!bookMode) { wantBooks = true; showHint('found'); } }
          function recent(a, ms) { var now = Date.now(); while (a.length && now - a[0] > ms) a.shift(); return a.length; }
          var teaser = false, bornAt = Date.now(), hint = document.querySelector('.carrot-hint'), hintTimer = 0;
-         function showHint(on) {
-            if (!hint) return; clearTimeout(hintTimer); hint.classList.toggle('on', on);
-            if (on) hintTimer = setTimeout(function () { hint.classList.remove('on'); }, 4000);
+         function showHint(kind) {  // like Android's "N steps away": the hint counts down to the books
+            if (!hint) return; clearTimeout(hintTimer); hint.classList.toggle('on', !!kind);
+            if (!kind) return;
+            Array.prototype.forEach.call(hint.children, function (sp) { sp.hidden = sp.getAttribute('data-h') !== String(kind); });
+            hintTimer = setTimeout(function () { hint.classList.remove('on'); }, 4000);
          }
          box.closest('.cd-clock').addEventListener('click', function () {
-            pokes.push(Date.now()); var n = recent(pokes, 2500);
-            if (n >= 5) { pokes = []; egg(); showHint(false); } else { if (n === 3 && !bookMode) teaser = true; showHint(!bookMode); }
+            pokes.push(Date.now()); var n = recent(pokes, 3000);
+            if (bookMode) return;
+            if (n >= 3) { pokes = []; egg(); showHint('found'); } else { if (n === 2) teaser = true; showHint(n); }
          });
          window.addEventListener('scroll', function () {
             var y = window.scrollY, d = y > lastY ? 1 : (y < lastY ? -1 : 0);
-            if (d && lastDir && d !== lastDir) { turns.push(Date.now()); if (recent(turns, 4000) >= 6) { turns = []; egg(); } }
+            if (d && lastDir && d !== lastDir) { turns.push(Date.now()); if (recent(turns, 4000) >= 4) { turns = []; egg(); } }
             if (d) lastDir = d; lastY = y;
          }, { passive: true });
          box.style.cursor = 'pointer';
@@ -3972,6 +3999,10 @@
                if (tired >= 0 && !special && Math.random() < 0.5) { drop(tired); queue = []; return; }
                if (!queue.length) chooseGame();
                queue.shift()();
+               if (lastGame !== 'improv' && Math.random() < 0.15) {  // a bystander does its own thing
+                  var free = C.map(function (_, k) { return k; }).filter(function (k) { return actors.indexOf(k) < 0; });
+                  if (free.length) solo(free[rnd(free.length)]);
+               }
                // bystanders look at whoever acted
                if (actors.length) for (var k2 = 0; k2 < N; k2++) if (up[k2] && actors.indexOf(k2) < 0) {
                   var a = actors.reduce(function (b, x) { return Math.abs(x - k2) < Math.abs(b - k2) ? x : b; }, actors[0]);
