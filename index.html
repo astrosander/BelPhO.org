@@ -450,7 +450,6 @@
       .carrots { position: relative; display: flex; }
       .carrots .carrot {
          position: absolute;
-         width: 35px;  /* the hole's width, so the leaves can be centred on the carrot */
          top: 20px;
          animation: growing-carrot 4s linear 0s infinite;
       }
@@ -478,7 +477,7 @@
          border-radius: 200% 20%;
          height: 30px;
          position: relative;
-         transform: translate(-50%, 0);  /* the pen: translate(100%, 0), which put the tuft right of centre */
+         transform: translate(100%, 0);
          left: 50%;
          width: 10px;
          z-index: 100;
@@ -523,7 +522,7 @@
       .carrots .carrot-container { position: relative; }
       /* the window: everything above the middle of the hole, plus the hole's front half (as in the pen, the
          carrot shows inside it down to the curved edge) */
-      .carrots .carrot-window { position: absolute; left: -25px; top: -60px; width: 85px; height: 80px; overflow: hidden;
+      .carrots .carrot-window { position: absolute; left: -25px; top: -65px;  /* -60px from the top of the hole: its 5px top border */ width: 85px; height: 80px; overflow: hidden;
          -webkit-clip-path: polygon(0px 0px, 85px 0, 85px 70px, 60.0px 70.0px, 59.7px 72.0px, 58.7px 73.8px, 57.1px 75.6px, 54.9px 77.1px, 52.2px 78.3px, 49.2px 79.2px, 45.9px 79.8px, 42.5px 80.0px, 39.1px 79.8px, 35.8px 79.2px, 32.8px 78.3px, 30.1px 77.1px, 27.9px 75.6px, 26.3px 73.8px, 25.3px 72.0px, 25.0px 70.0px, 0 70px); clip-path: polygon(0px 0px, 85px 0, 85px 70px, 60.0px 70.0px, 59.7px 72.0px, 58.7px 73.8px, 57.1px 75.6px, 54.9px 77.1px, 52.2px 78.3px, 49.2px 79.2px, 45.9px 79.8px, 42.5px 80.0px, 39.1px 79.8px, 35.8px 79.2px, 32.8px 78.3px, 30.1px 77.1px, 27.9px 75.6px, 26.3px 73.8px, 25.3px 72.0px, 25.0px 70.0px, 0 70px); }
       /* books go into the hole at its middle line */
       .books-mode .carrots .carrot-window { height: 70px; -webkit-clip-path: none; clip-path: none; }
@@ -3767,7 +3766,7 @@
          }
          function tf(d, sy) {
             if (bookMode) return 'rotate(' + (d * 0.4) + 'deg)' + (sy ? ' scale(' + (1 + (sy - 1) * 0.3) + ')' : '');
-            return 'translate(-50%, 0) rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : '');
+            return 'translate(100%, 0) rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : '');
          }
          function lean(i, d, slow) {  // d in degrees: negative looks left, positive looks right
             if (deg[i] === d) return;
