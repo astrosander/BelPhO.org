@@ -412,7 +412,7 @@
       .cd-lbl { font-size: 12px; color: var(--c-ink-2); margin-top: 4px; }
       /* the clock: one carrot hole above each unit; unit + separator = 90px = the pen's hole pitch (35 + 55) */
       .cd-clock { display: flex; flex-direction: column; flex: none; }
-      .cd-clock .carrots-box { padding: 32px 0 0 14.5px; margin-bottom: 0; }
+      .cd-clock .carrots-box { padding: 36px 0 0 14.5px; margin-bottom: 0; }
       .cd-clock .cd-time { gap: 0; }
       .cd-clock .cd-unit { width: 64px; min-width: 0; }
       .cd-clock .cd-sep { width: 26px; text-align: center; }
@@ -438,13 +438,14 @@
          .step-side { margin-left: 0; width: 100%; }
          .step-links .ui-btn { min-width: 0; }
          .cd-num, .cd-sep { font-size: 24px; }
-         .cd-clock { zoom: 0.8; }
+         /* the clock is 334 x 108 px; on phones it is scaled to the room next to the ladder (about 100vw - 128px) */
+         .cd-clock { --z: 0.8; transform: scale(var(--z)); transform-origin: left top;
+            margin: 0 calc(334px * (var(--z) - 1)) calc(108px * (var(--z) - 1)) 0; }
       }
 
       /* Carrots: "#Codevember - Day#3 - Carrot", Copyright (c) Al R, MIT License,
-         https://codepen.io/AlR/pen/wQvpdm . Original CSS; only the mask colour (the hole's
-         box-shadow) is the card's white instead of the pen's #745B3A. .carrots-box gives the
-         leaves room above and stops the mask under the holes. */
+         https://codepen.io/AlR/pen/wQvpdm . The pen's shapes and motion; the hole mask is replaced
+         by a clipping window (see .carrot-window). .carrots-box gives the leaves room above. */
       .carrots-box { box-sizing: content-box; overflow: hidden; padding: 40px 14px 0; height: 25px; flex: none; }
       .carrots { position: relative; display: flex; }
       .carrots .carrot {
@@ -515,24 +516,17 @@
          position: absolute;
          box-sizing: border-box;
       }
-      .carrots .carrot-hole {
-         position: absolute;
-         height: 70px;
-         overflow: hidden;
-         transform: translate(calc(-50% + 18px), 5px);
-         width: 135px;
-         z-index: 200;
-      }
-      .carrots .carrot-hole::before {
-         border-radius: 100%;
-         box-shadow: 0 0 0 55px var(--c-surface);
-         content: "";
-         height: 20px;
-         position: absolute;
-         transform: translate(calc(100% + 15px), -50%);
-         width: 35px;
-         z-index: 200;
-      }
+      /* The pen hides the buried part with a wide white ring around each hole; on phones (fractional
+         pixel scales) its edges leave hairlines and white squares. Here each carrot sits in a window whose
+         bottom edge is the middle of its hole, so it goes into the hole with nothing painted over the page. */
+      .carrots .carrot-container { position: relative; }
+      /* the window: everything above the middle of the hole, plus the hole's front half (as in the pen, the
+         carrot shows inside it down to the curved edge) */
+      .carrots .carrot-window { position: absolute; left: -25px; top: -60px; width: 85px; height: 80px; overflow: hidden;
+         -webkit-clip-path: polygon(0px 0px, 85px 0, 85px 70px, 60.0px 70.0px, 59.7px 72.0px, 58.7px 73.8px, 57.1px 75.6px, 54.9px 77.1px, 52.2px 78.3px, 49.2px 79.2px, 45.9px 79.8px, 42.5px 80.0px, 39.1px 79.8px, 35.8px 79.2px, 32.8px 78.3px, 30.1px 77.1px, 27.9px 75.6px, 26.3px 73.8px, 25.3px 72.0px, 25.0px 70.0px, 0 70px); clip-path: polygon(0px 0px, 85px 0, 85px 70px, 60.0px 70.0px, 59.7px 72.0px, 58.7px 73.8px, 57.1px 75.6px, 54.9px 77.1px, 52.2px 78.3px, 49.2px 79.2px, 45.9px 79.8px, 42.5px 80.0px, 39.1px 79.8px, 35.8px 79.2px, 32.8px 78.3px, 30.1px 77.1px, 27.9px 75.6px, 26.3px 73.8px, 25.3px 72.0px, 25.0px 70.0px, 0 70px); }
+      /* books go into the hole at its middle line */
+      .books-mode .carrots .carrot-window { height: 70px; -webkit-clip-path: none; clip-path: none; }
+      .carrots .carrot-stage { position: absolute; left: 25px; top: 60px; }
       /* The pen's pop and drop, on a fixed beat: a 4 s cycle (the pen: 6 s) with the carrots 1 s apart,
          so on every whole second one carrot pops (0-0.66 s, the pen's curve) and the one that popped
          two seconds earlier drops (2.00-2.24 s, the pen's 0.24 s drop). */
@@ -558,9 +552,10 @@
       .carrot-hint { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; white-space: nowrap;
          font-size: 12px; font-style: italic; color: var(--c-ink-2); opacity: 0; pointer-events: none; transition: opacity 0.4s !important; }
       .carrot-hint.on { opacity: 1; }
-      .carrots .carrot .book { display: none; position: absolute; left: 3px; top: 0; width: 29px; height: 41px; object-fit: cover;
+      .carrots .carrot .book { display: none; position: absolute; left: 4.5px; top: -3px; width: 26px; height: 37px; object-fit: cover;
          border-radius: 2px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35); transform-origin: 50% 100%; }
       .books-mode .carrots .carrot .book, .carrots .carrot.book-peek .book { display: block; }
+      /* a book's bottom sits on the middle of its hole when it is up */
       .books-mode .carrots .carrot-item--leaves, .books-mode .carrots .carrot-item--root,
       .carrots .carrot.book-peek .carrot-item--leaves, .carrots .carrot.book-peek .carrot-item--root { visibility: hidden; }
 
@@ -1377,6 +1372,11 @@
          .hero-actions .belso-logo { max-height: 18px; }
       }
       @media (max-width: 375px) { .hero-actions { flex-wrap: wrap; } }
+      @media (min-width: 480px) and (max-width: 768px) { .cd-clock { --z: 1; } }
+      @media (max-width: 394px) { .cd-clock { --z: 0.74; } }
+      @media (max-width: 374px) { .cd-clock { --z: 0.68; } }
+      @media (max-width: 354px) { .cd-clock { --z: 0.62; } }
+      @media (max-width: 334px) { .cd-clock { --z: 0.56; } }
       /* Hero layout: large light title, larger subtitle, even spacing over the tinted photo */
       @media (min-width: 769px) {
          .hero { padding: 44px 0 26px !important; }
@@ -1466,32 +1466,36 @@
                               <div class="carrots-box" aria-hidden="true" title="Морковки любят, когда их тыкают почаще">
                                  <div class="carrots">
                                     <div class="carrot-container">
-                                       <div class="carrot">
-                                          <div class="carrot-item carrot-item--leaves"></div>
-                                          <div class="carrot-item--root"></div>
-                                       </div>
-                                       <div class="carrot-hole"></div>
+                                       <div class="carrot-window"><div class="carrot-stage">
+                                          <div class="carrot">
+                                                <div class="carrot-item carrot-item--leaves"></div>
+                                                <div class="carrot-item--root"></div>
+                                          </div>
+                                       </div></div>
                                     </div>
                                     <div class="carrot-container">
-                                       <div class="carrot">
-                                          <div class="carrot-item carrot-item--leaves"></div>
-                                          <div class="carrot-item--root"></div>
-                                       </div>
-                                       <div class="carrot-hole"></div>
+                                       <div class="carrot-window"><div class="carrot-stage">
+                                          <div class="carrot">
+                                                <div class="carrot-item carrot-item--leaves"></div>
+                                                <div class="carrot-item--root"></div>
+                                          </div>
+                                       </div></div>
                                     </div>
                                     <div class="carrot-container">
-                                       <div class="carrot">
-                                          <div class="carrot-item carrot-item--leaves"></div>
-                                          <div class="carrot-item--root"></div>
-                                       </div>
-                                       <div class="carrot-hole"></div>
+                                       <div class="carrot-window"><div class="carrot-stage">
+                                          <div class="carrot">
+                                                <div class="carrot-item carrot-item--leaves"></div>
+                                                <div class="carrot-item--root"></div>
+                                          </div>
+                                       </div></div>
                                     </div>
                                     <div class="carrot-container">
-                                       <div class="carrot">
-                                          <div class="carrot-item carrot-item--leaves"></div>
-                                          <div class="carrot-item--root"></div>
-                                       </div>
-                                       <div class="carrot-hole"></div>
+                                       <div class="carrot-window"><div class="carrot-stage">
+                                          <div class="carrot">
+                                                <div class="carrot-item carrot-item--leaves"></div>
+                                                <div class="carrot-item--root"></div>
+                                          </div>
+                                       </div></div>
                                     </div>
                                  </div>
                               </div>
@@ -3760,7 +3764,10 @@
             C[i].animate([{ top: px(20) }, { top: px(4), offset: 0.3 }, { top: px(7), offset: 0.45 },
                           { top: px(4), offset: 0.6 }, { top: px(20) }], { duration: 900 });
          }
-         function tf(d, sy) { return (bookMode ? '' : 'translate(100%, 0) ') + 'rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : ''); }
+         function tf(d, sy) {
+            if (bookMode) return 'rotate(' + (d * 0.4) + 'deg)' + (sy ? ' scale(' + (1 + (sy - 1) * 0.3) + ')' : '');
+            return 'translate(100%, 0) rotate(' + d + 'deg)' + (sy ? ' scaleY(' + sy + ')' : '');
+         }
          function lean(i, d, slow) {  // d in degrees: negative looks left, positive looks right
             if (deg[i] === d) return;
             var from = tf(deg[i]); deg[i] = d; L[i].style.transform = tf(d);
@@ -4074,7 +4081,8 @@
 
             // Click outside to close on mobile
             document.addEventListener('touchstart', function(e) {
-               if (!button.contains(e.target) && !button.querySelector('.history-tooltip')?.contains(e.target)) {
+               var tip = button.querySelector('.history-tooltip');
+               if (!button.contains(e.target) && !(tip && tip.contains(e.target))) {
                   button.classList.remove('active');
                }
             });
