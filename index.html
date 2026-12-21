@@ -1332,20 +1332,18 @@
          part fades into the banner blue and the text starts over that fade, so photo and
          text read as one banner instead of an image with a separate box under it. */
       @media (max-width: 640px) {
+         /* phones: the same banner as on desktop, text and buttons over the tinted photo */
          .hero {
-            background-color: #0f172a !important;
-            background-image: linear-gradient(180deg,
-                  rgba(70, 108, 156, 0.62) 0,
-                  rgba(70, 108, 156, 0.62) calc(66.667vw - 150px),
-                  rgb(53, 82, 122) calc(66.667vw - 20px),
-                  rgb(53, 82, 122) 100%),
-               url('img/teams/ipho_2026.jpg') !important;
-            background-size: 100% 100%, 100% auto !important;
-            background-position: center, center top !important;
-            padding-top: calc(66.667vw - 70px) !important;
-            padding-bottom: 22px !important;
+            background-color: #8a8a8a !important;
+            background-image: linear-gradient(rgba(70, 108, 156, 0.72), rgba(70, 108, 156, 0.72)), url('img/teams/ipho_2026.jpg') !important;
+            background-size: 100% 100%, cover !important;
+            background-position: center, center 30% !important;
+            background-blend-mode: normal, luminosity;
+            padding: 34px 0 24px !important;
             min-height: 0;
          }
+         .hero h1 { font-size: 27px; line-height: 1.2; margin: 0 0 12px; }
+         .hero-main > p { font-size: 14px; line-height: 1.45; margin: 0 0 18px; }
          .hero::before { top: 0; }
          .hero .belso-section { margin-bottom: 2px; }
       }
@@ -1371,7 +1369,13 @@
          .hero-actions .belso-section { flex: none; }
          .hero-actions .belso-logo { max-height: 18px; }
       }
-      @media (max-width: 375px) { .hero-actions { flex-wrap: wrap; } }
+      @media (max-width: 380px) {
+         .hero h1 { font-size: 23px; }
+         .hero-main > p { font-size: 13px; }
+         .hero-actions { gap: 6px; }
+         .hero-actions .btn { padding: 0 8px !important; font-size: 12px !important; height: 30px; }
+         .hero-actions .belso-logo { max-height: 18px; }
+      }
       @media (min-width: 480px) and (max-width: 768px) { .cd-clock { --z: 1; } }
       @media (max-width: 394px) { .cd-clock { --z: 0.74; } }
       @media (max-width: 374px) { .cd-clock { --z: 0.68; } }
