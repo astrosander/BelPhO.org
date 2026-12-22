@@ -339,7 +339,16 @@
       document.body.classList.toggle('rt-filtering', !bar.hidden); fitAll();
     }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
   }
-  function start() { init(); initTabs(); }
+  // English pages: names of participants and teachers in Latin letters (data-en, written by the generator);
+  // only the name's own text changes, a note after it («, 8 класс») is translated by the site dictionary
+  function englishNames() {
+    if (!EN()) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (el) {
+      var t = el.firstChild;
+      if (t && t.nodeType === 3) t.nodeValue = el.getAttribute('data-en');
+    });
+  }
+  function start() { englishNames(); init(); initTabs(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
