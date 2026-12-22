@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
    <meta charset="UTF-8">
-<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=79776542"></script>
+<script src="/js/i18n/i18n.js?v=d3e290f524" data-v="d3e290f524" data-page="/index.en.json?v=9a8088ed"></script>
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>BelPhO - Белорусские физические олимпиады</title>
    <meta name="keywords" content="belarusian physics olympiad, белорусские, беларусские, физические, олимпиады, belpho, BelPhO">
@@ -402,6 +402,14 @@
       .step-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
       .step-side { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
       .step-side-links { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+      /* region lists: 2 x 2 */
+      .step-side-links { display: grid; grid-template-columns: auto auto; }
+      .step-side-links .ui-btn { justify-content: center; text-align: center; }
+      @media (max-width: 768px) {
+         .step-side { width: 100%; }
+         .step-side-links { grid-template-columns: 1fr 1fr; }
+         .step-side-links .ui-btn { white-space: normal; line-height: 1.2; padding: 6px 8px; min-height: 38px; }
+      }
       .step-side .stage2-tour { margin: 0; }
       .step-side .ui-btn { min-width: 0; padding: 6px 12px; }
       .cd-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -1513,10 +1521,12 @@
                               <span class="carrot-hint" aria-hidden="true"><span data-h="1">Морковки любят, когда их тыкают почаще</span><span data-h="2" hidden>Ещё чуть-чуть… осталось одно касание</span><span data-h="found" hidden>Вы нашли книги А. И. Слободянюка</span></span>
                            </div>
                            <div class="step-side">
-                              <div class="stage2-tour">Списки участников</div>
+                              <div class="stage2-tour">Списки участников по областям</div>
                               <div class="step-side-links">
-                                 <a href="/results/2026-third-minsk-region/" class="ui-btn ui-btn--outline">Минская область</a>
-                                 <a href="/results/2026-third-grodno/" class="ui-btn ui-btn--outline">Гродненская область</a>
+                                 <a href="/results/2026-third-minsk-region/" class="ui-btn ui-btn--outline">Минская</a>
+                                 <a href="/results/2026-third-vitebsk/" class="ui-btn ui-btn--outline">Витебская</a>
+                                 <a href="/results/2026-third-grodno/" class="ui-btn ui-btn--outline">Гродненская</a>
+                                 <a href="/results/2026-third-mogilev/" class="ui-btn ui-btn--outline">Могилёвская</a>
                               </div>
                            </div>
                         </div>

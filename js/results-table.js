@@ -245,7 +245,9 @@
     // a table with no matching rows hides (with its sub-heading); a section hides when all its tables are empty
     blocks.forEach(function (b) {
       var off = kinds.length > 0 && b.n === 0, h = b.wrap.previousElementSibling;
+      while (h && !h.classList.contains('rt-sub') && (h.classList.contains('rt-msort') || h.classList.contains('rt-bar'))) h = h.previousElementSibling;
       b.wrap.hidden = off;
+      if (b.box) b.box.hidden = off;  // the sort controls of the card view go with their table
       if (h && h.classList.contains('rt-sub')) h.hidden = off;
       b.section.hidden = kinds.length > 0 && !blocks.some(function (o) { return o.section === b.section && o.n > 0; });
     });

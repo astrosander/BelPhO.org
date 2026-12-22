@@ -100,3 +100,6 @@ table.rt { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
 .tabs[data-tabs] a.ui-btn.is-active, .tabs[data-tabs] a.ui-btn.is-active:hover { background: var(--c-brand) !important; color: #fff !important; border-color: var(--c-brand) !important; }
 .rt-section.rt-off { display: none; }
 .rt-filtering .rt-section.rt-off { display: block; }
+
+/* a table emptied by a filter hides with its heading and its sort controls */
+.rt-msort[hidden], .table-wrap[hidden], .rt-sub[hidden] { display: none !important; }
