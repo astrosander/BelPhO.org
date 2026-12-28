@@ -397,7 +397,7 @@
          /* Steel-blue duotone in the style of the AAPT U.S. Physics Team banner: the photo is
             turned grayscale (luminosity over gray), then covered by a 70% steel-blue layer. */
          background-color: #8a8a8a !important;
-         background-image: linear-gradient(rgba(70, 108, 156, 0.7), rgba(70, 108, 156, 0.7)), url('../img/teams/ipho_2026.jpg') !important;
+         background-image: linear-gradient(rgba(70, 108, 156, 0.7), rgba(70, 108, 156, 0.7)), var(--hero-photo, url('../img/teams/ipho_2026.jpg')) !important;
          background-repeat: no-repeat !important;
          background-size: 100% 100%, cover !important;
          background-position: center, center 18% !important;
@@ -438,6 +438,8 @@
       .title-link { color: inherit; text-decoration: none; }
       .title-link:hover, .title-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
    </style>
+   <script>/* holiday team photo in the banner until 14 January 2027, 00:00 Minsk time */
+   if (Date.now() < Date.UTC(2027, 0, 13, 21)) document.documentElement.style.setProperty('--hero-photo', "url('../img/teams/ipho_2026_newyear.jpg?v=4')");</script>
 </head>
 
 <body>
